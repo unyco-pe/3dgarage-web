@@ -9,6 +9,7 @@
 @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/barlow-condensed-700.woff2") format("woff2"); }
 
 :root {
+  color-scheme: dark;
   --bg: #0c0c0b;
   --bg-2: #141413;
   --bg-3: #1d1d1b;
@@ -128,6 +129,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 /* Cabecera */
 .header {
   position: fixed; inset: 0 0 auto; z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
   transition: background-color 0.3s, border-color 0.3s;
   border-bottom: 1px solid transparent;
 }
