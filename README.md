@@ -1,6 +1,6 @@
 # 3dgarage.unyco.pe
 
-Sitio estático de 3D Garage (piezas a medida para vehículos, Lima). HTML, CSS y JS vanilla, sin dependencias. Se publica con GitHub Pages y Cloudflare delante, igual que unyco.pe.
+Web de 3D Garage (piezas a medida para autos y motos, Lima). HTML, CSS y JS vanilla, sin dependencias. Se publica con GitHub Pages (repo `unyco-pe/3dgarage-web`, rama `main`) y el DNS está en Cloudflare, igual que unyco.pe.
 
 ## Revisar localmente
 
@@ -14,20 +14,44 @@ Luego abre `http://localhost:8043/`.
 
 ## Estructura
 
-- `index.html`: la página (una sola, con secciones).
-- `css/styles.css`: estilos. Colores y medidas en las variables de `:root`.
-- `js/main.js`: menú, filtros, visor de trabajos, enlaces de WhatsApp y botón flotante.
-- `assets/media/`: fotos y video. `assets/fonts/`: Barlow y Barlow Condensed (OFL). `assets/brand/`: logos y favicon.
-- `CNAME`: dominio personalizado para GitHub Pages.
+- `index.html`: la página (una sola, por secciones).
+- `css/site.css`: estilos. Colores, tipografía y medidas en las variables de `:root`.
+- `js/main.js`: menú, filtros, visor de trabajos, recorrido del proceso, videos y botones de WhatsApp.
+- `js/scan.js`: el escaneo del inicio (nube de puntos y línea láser sobre la foto).
+- `assets/media/`: fotos en WebP (cada una en 1600 px y en 800 px, con sufijo `-800`) y videos MP4 con su portada (`-poster.webp`).
+- `assets/fonts/`: Archivo y JetBrains Mono (variables, licencia OFL).
+- `assets/brand/`: logos y favicon.
+- `CNAME`: dominio para GitHub Pages.
 
 ## Agregar un trabajo al portafolio
 
 Copia un `<li class="work">` en `index.html` y cambia:
 
+- `id="trabajo-..."`: nombre corto sin tildes. Sirve como enlace directo (`#trabajo-evo` abre el visor).
 - `data-cat`: `autos`, `motos` u `otros`.
-- `data-images`: archivos de `assets/media/` separados por `|`. El primero es la portada.
+- `data-media`: archivos de `assets/media/` sin extensión, separados por `|`. Un video va con `v:` delante (`v:v-evo-tablero`).
 - `data-alts`: textos alternativos en el mismo orden.
+- `data-spec`: filas de la ficha técnica, `Clave=Valor` separadas por `|`.
 - Meta, título y texto de la tarjeta. El visor y el mensaje de WhatsApp se arman solos con eso.
+
+Para una tarjeta ancha con dos fotos (díptico), usa `class="work is-wide"` y pon las dos imágenes dentro de `work-media is-duo`.
+
+## Fotos y videos
+
+- Las placas de los vehículos y los logos de clientes van difuminados antes de subir la foto.
+- Fotos: `cwebp -q 84 -resize 0 1600` y `cwebp -q 80 -resize 0 800` para la versión `-800`.
+- Videos: H.264, sin audio, `-crf 22 -preset slow -movflags +faststart`, 720 px de ancho los verticales y 1280 px los horizontales.
+
+## De qué botón viene cada WhatsApp
+
+Cada botón abre WhatsApp con una primera línea distinta, así se sabe qué parte de la web generó la consulta.
+
+| Primera línea del mensaje | Botón |
+|---|---|
+| Hola, quiero cotizar una pieza para mi vehículo. | Cabecera, inicio, menú, flotante, cierre y pie |
+| Hola, vi su proceso y quiero cotizar una pieza para mi vehículo. | Sección Proceso |
+| Hola, vi el trabajo "..." en su web y quiero algo similar para mi vehículo. | Visor de cada trabajo |
+| Hola, quiero cotizar una pieza. Mi vehículo es: [marca, modelo y año]. Necesito: [pieza]. | Cómo cotizar |
 
 ## Estado
 

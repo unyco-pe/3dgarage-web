@@ -2,36 +2,57 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D Garage | Piezas a medida para vehículos en Lima</title>
-  <meta name="description" content="Escaneo 3D, diseño e impresión 3D de piezas a medida para autos, motos, bicicletas y scooters en Lima, Perú.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D Garage | Piezas a medida para autos y motos en Lima</title>
+  <meta name="description" content="Escaneamos tu vehículo, diseñamos la pieza sobre su forma real y la imprimimos en 3D. Body kits, repuestos que ya no se venden, soportes y adaptaciones para autos y motos en Lima.">
   <!-- Demo: quitar noindex en la fase 4 (lanzamiento) -->
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#0c0c0b">
+  <meta name="theme-color" content="#e7e5df">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="3D Garage: si la pieza no existe, la fabricamos">
+  <meta property="og:description" content="Piezas a medida para autos y motos: escaneo 3D, diseño e impresión 3D en Lima.">
+  <meta property="og:image" content="https://3dgarage.unyco.pe/assets/media/og-3dgarage.jpg">
+  <meta property="og:url" content="https://3dgarage.unyco.pe/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
-  <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/media/escaneo-marcadores-01.webp" as="image">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script src="js/main.js" defer></script>
+  <script src="js/scan.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
 
   <svg class="sprite" aria-hidden="true">
+    <symbol id="iso" viewBox="0 0 847 608">
+      <path style="fill: var(--iso-top, currentColor)" d="M758.87,124.9c-14.91,6.05-29.27,9.67-45.11,9.67H9.93c-7.53-.01-10.61-8.68-9.8-15.03C11.4,53.71,67.44,3.58,134.4,0h702.1c8.4.01,11.41,9.08,10.12,16.23-8.71,48.47-41.51,89.92-87.75,108.67Z"/>
+      <path d="M12.44,476.12h706.21c2.81,0,4.3-2.35,4.3-4.78l-.02-98.8c0-1.9-2.02-4.26-4.01-4.26l-151.75.08c-8.74,0-18.39-5.07-18.4-14.91l-.07-95.91c0-8.11,7.2-15.74,15.62-15.74l261.45-.15c10.44,0,20.09,5.35,20.09,17.22l.03,331.16c0,8.650-7.52,17.21-16.26,17.21l-696.07.03c-51.17-3.05-97.18-33.31-120.16-78.75-6.5-12.85-11.24-25.86-12.86-40-.84-7.29,3.84-12.39,11.92-12.39Z"/>
+      <path d="M319.35,368.3H15.81c-8.23,0-14.97-7.03-14.97-14.9v-96.77c.01-7.84,6.74-14.87,14.98-14.87l364.11.03c7.01,0,13.14,7.53,13.14,13.7l-.04,36.09c-2.07,39.97-33.57,72.58-73.68,76.72Z"/>
+    </symbol>
     <symbol id="wordmark" viewBox="0 486 946 160">
-      <path d="M588.65,643.71l-30.12.58-21.69-55.27h-21.09s.04,55.02.04,55.02l-27.87.02-.04-155.770,70.59-.14c13.870-.03,25.28,8.380,27.15,22.6l-.21,53.89c-.04,11.1-8.560,19.85-19.08,23.27l22.32,55.8ZM515.64,515.490l-.03,45.65,41.85.03.03-45.65-41.85-.03Z"/>
-      <path d="M215.72,623.1c-2.23,11.68-11.96,20.91-23.97,20.95l-73.81.2.05-155.98,71.77-.02c13.08,0,23.630,8.920,25.95,21.64v113.21ZM188.31,515.51h-42.45s.02,101.97.02,101.97h42.45s-.02-101.97-.02-101.97Z"/>
+      <path d="M588.65,643.71l-30.12.58-21.69-55.27h-21.09s.04,55.02.04,55.02l-27.87.02-.04-155.77,70.59-.14c13.87-.03,25.28,8.38,27.15,22.6l-.21,53.89c-.04,11.1-8.56,19.85-19.08,23.27l22.32,55.8ZM515.64,515.49l-.03,45.65,41.85.03.03-45.65-41.85-.03Z"/>
+      <path d="M215.72,623.1c-2.23,11.68-11.96,20.91-23.97,20.95l-73.81.2.05-155.98,71.77-.02c13.08,0,23.63,8.92,25.95,21.64v113.21ZM188.31,515.51h-42.45s.02,101.97.02,101.97h42.45s-.02-101.97-.02-101.97Z"/>
       <path d="M310.07,617.24l.1-31.57-20.97-.21v-27.53s48.8.06,48.8.06l-.19,63.66c-.04,12.71-11.84,22.62-23.96,22.56l-51.24-.24c-11.89-.06-22.9-11.32-22.89-23.3l.08-110.01c0-12.29,12.13-22.35,23.77-22.33l51.18.09c12.64.02,23.35,10.77,23.23,23.1l-.21,22.13-27.5-.05-.22-17.84-42.54.2.05,101.11,42.49.18Z"/>
-      <path d="M805.52,617.33l.44-31.51-19.89-.41v-27.49s47.51-.1,47.51-.1l.08,63.88c.02,11.78-10.41,22.3-22.27,22.32l-52.24.06c-10.46.01-22.63-9.19-22.68-20.45l-.51-108.84c-.07-15.21,9.9-26.62,25.52-26.6l46.88.07c12.41.02,25.11,8.26,25.14,21.450l.05,23.96-27.62-.02-.22-15.27c-.01-.8-1.84-2.54-2.4-2.82l-39.11.28-.03,101.35,41.33.13Z"/>
-      <path d="M63.88,617.36c1.21,0,3.14-2.38,3.14-3.85l.03-29.06c0-2.14-1.82-4.79-4-4.8l-34.59-.23v-26.82s33.32-.45,33.32-.45c2.98-.04,5.34-2.36,5.31-5.35l-.24-31.1-38.94-.03-.37,17.25-27.25.28-.09-23.43c-.05-12.88,12.26-21.66,24.7-21.6l47.96.22c13.81.06,22.12,12.46,21.95,25.17l-.51,38.42c-.08,5.67-5.32,10.28-9.2,14.08,4.51,3.09,9.2,8.13,9.27,14.28l.45,38.4c.15,12.49-8.35,25.24-21.93,25.21l-51.95-.12c-11.87-.03-20.990-12.03-20.95-22.92l.09-22.38,27.47-.15.36,18.79,35.96.18Z"/>
+      <path d="M805.52,617.33l.44-31.51-19.89-.41v-27.49s47.51-.1,47.51-.1l.08,63.88c.02,11.78-10.41,22.3-22.27,22.32l-52.24.06c-10.46.01-22.63-9.19-22.68-20.45l-.51-108.84c-.07-15.21,9.9-26.62,25.52-26.6l46.88.07c12.41.02,25.11,8.26,25.14,21.45l.05,23.96-27.62-.02-.22-15.27c-.01-.8-1.84-2.54-2.4-2.82l-39.11.28-.03,101.35,41.33.13Z"/>
+      <path d="M63.88,617.36c1.21,0,3.14-2.38,3.14-3.85l.03-29.06c0-2.14-1.82-4.79-4-4.8l-34.59-.23v-26.82s33.32-.45,33.32-.45c2.98-.04,5.34-2.36,5.31-5.35l-.24-31.1-38.94-.03-.37,17.25-27.25.28-.09-23.43c-.05-12.88,12.26-21.66,24.7-21.6l47.96.22c13.81.06,22.12,12.46,21.95,25.17l-.51,38.42c-.08,5.67-5.32,10.28-9.2,14.08,4.51,3.09,9.2,8.13,9.27,14.28l.45,38.4c.15,12.49-8.35,25.24-21.93,25.21l-51.95-.12c-11.87-.03-20.99-12.03-20.95-22.92l.09-22.38,27.47-.15.36,18.79,35.96.18Z"/>
       <path d="M442.35,644.36l-8.44-30.74-44.27-.09-8.13,30.58-29.25-.16,45.67-155.18,29.49-.22,35.36,123.87,8.52,31.61-28.95.33ZM426.99,585.53l-14.65-52.75-14.46,52.85,29.11-.1Z"/>
-      <path d="M684.93,613.62h-44.6s-8.97,30.55-8.97,30.55l-29.09-.19,23.27-78.25,23.33-77.44,28.85.13,13.57,47.59,30.54,107.79-28.630.4-8.29-30.58ZM677.29,585.57l-14.31-52.43-15.040,52.33,29.36.1Z"/>
+      <path d="M684.93,613.62h-44.6s-8.97,30.55-8.97,30.55l-29.09-.19,23.27-78.25,23.33-77.44,28.85.13,13.57,47.59,30.54,107.79-28.63.4-8.29-30.58ZM677.29,585.57l-14.31-52.43-15.04,52.33,29.36.1Z"/>
       <polygon points="932.8 579.46 886.07 579.68 886.17 617.29 944.65 617.34 944.52 644.19 858.15 644.22 858.16 488.3 944.54 488.23 944.59 515.56 886.11 515.72 885.99 552.15 932.7 552.28 932.8 579.46"/>
     </symbol>
-    <symbol id="iso" viewBox="0 0 847 608">
-      <path d="M12.44,476.12h706.21c2.81,0,4.3-2.35,4.3-4.78l-.02-98.8c0-1.9-2.02-4.26-4.01-4.26l-151.75.08c-8.74,0-18.39-5.07-18.4-14.91l-.07-95.91c0-8.11,7.2-15.74,15.62-15.74l261.45-.15c10.44,0,20.09,5.35,20.09,17.22l.03,331.16c0,8.65-7.52,17.21-16.26,17.21l-696.07.03c-51.17-3.05-97.18-33.31-120.16-78.75-6.5-12.850-11.24-25.86-12.86-40-.84-7.29,3.84-12.39,11.92-12.39Z"/>
-      <path d="M758.87,124.9c-14.91,6.05-29.27,9.67-45.11,9.67H9.93c-7.53-.01-10.61-8.68-9.8-15.03C11.4,53.71,67.44,3.58,134.4,0h702.1c8.4.01,11.41,9.08,10.12,16.23-8.71,48.47-41.51,89.92-87.75,108.67Z"/>
-      <path d="M319.35,368.3H15.81c-8.23,0-14.97-7.03-14.97-14.9v-96.77c.01-7.840,6.74-14.87,14.98-14.87l364.11.03c7.01,0,13.14,7.53,13.14,13.7l-.04,36.09c-2.07,39.97-33.57,72.58-73.68,76.72Z"/>
+    <symbol id="logo" viewBox="0 0 945 645">
+      <path d="M177.04,346.19c-.82-3.73-.37-7.1,1.12-9.39,1.35-2.08,4.32-3.04,7.94-3.03l504.19.02.2-76.47-111.91-.06c-6.52-.15-12.03-4.72-12.02-11.38l.1-65.82c.01-7.53,7.27-11.05,13.95-11.05h184.66c6.61,0,12.85,3.81,12.85,11.15l-.04,232.31c0,7.08-7.02,14.13-14.26,14.13l-495.76.02c-44.13-4.3-81.44-36.97-91.01-80.44Z"/>
+      <path style="fill: var(--iso-top, currentColor)" d="M768.9,39.32c-15.95,29.82-46.06,49.54-79.55,53.35l-505.12.05c-4.94,0-8.35-3.96-7.62-8.73C183.51,38.92,220.36,4.37,265.86,0l503.2.02c2.83,0,5.46.67,6.83,2,6,5.83-.88,25.84-7,37.3Z"/>
+      <path d="M405.2,257.27l-217.25.05c-6.21,0-11.59-3.92-11.6-10.48l-.13-64.81c-.02-8.05,4.47-12.87,12.78-12.87l253.44.03c7.34,0,12.9,4.29,12.85,11.93l-.17,23.64c-2.07,26.75-22.86,48.25-49.92,52.51Z"/>
+      <path d="M588.65,643.71l-30.12.58-21.69-55.27h-21.09s.04,55.02.04,55.02l-27.87.02-.04-155.77,70.59-.14c13.87-.03,25.28,8.38,27.15,22.6l-.21,53.89c-.04,11.1-8.56,19.85-19.08,23.27l22.32,55.8ZM515.64,515.49l-.03,45.65,41.85.03.03-45.65-41.85-.03Z"/>
+      <path d="M215.72,623.1c-2.23,11.68-11.96,20.91-23.97,20.95l-73.81.2.05-155.98,71.77-.02c13.08,0,23.63,8.92,25.95,21.64v113.21ZM188.31,515.51h-42.45s.02,101.97.02,101.97h42.45s-.02-101.97-.02-101.97Z"/>
+      <path d="M310.07,617.24l.1-31.57-20.97-.21v-27.53s48.8.06,48.8.06l-.19,63.66c-.04,12.71-11.84,22.62-23.96,22.56l-51.24-.24c-11.89-.06-22.9-11.32-22.89-23.3l.08-110.01c0-12.29,12.13-22.35,23.77-22.33l51.18.09c12.64.02,23.35,10.77,23.23,23.1l-.21,22.13-27.5-.05-.22-17.84-42.54.2.05,101.11,42.49.18Z"/>
+      <path d="M805.52,617.33l.44-31.51-19.89-.41v-27.49s47.51-.1,47.51-.1l.08,63.88c.02,11.78-10.41,22.3-22.27,22.32l-52.24.06c-10.46.01-22.63-9.19-22.68-20.45l-.51-108.84c-.07-15.21,9.9-26.62,25.52-26.6l46.88.07c12.41.02,25.11,8.26,25.14,21.45l.05,23.96-27.62-.02-.22-15.27c-.01-.8-1.84-2.54-2.4-2.82l-39.11.28-.03,101.35,41.33.13Z"/>
+      <path d="M63.88,617.36c1.21,0,3.14-2.38,3.14-3.85l.03-29.06c0-2.14-1.82-4.79-4-4.8l-34.59-.23v-26.82s33.32-.45,33.32-.45c2.98-.04,5.34-2.36,5.31-5.35l-.24-31.1-38.94-.03-.37,17.25-27.25.28-.09-23.43c-.05-12.88,12.26-21.66,24.7-21.6l47.96.22c13.81.06,22.12,12.46,21.95,25.17l-.51,38.42c-.08,5.67-5.32,10.28-9.2,14.08,4.51,3.09,9.2,8.13,9.27,14.28l.45,38.4c.15,12.49-8.35,25.24-21.93,25.21l-51.95-.12c-11.87-.03-20.99-12.03-20.95-22.92l.09-22.38,27.47-.15.36,18.79,35.96.18Z"/>
+      <path d="M442.35,644.36l-8.44-30.74-44.27-.09-8.13,30.58-29.25-.16,45.67-155.18,29.49-.22,35.36,123.87,8.52,31.61-28.95.33ZM426.99,585.53l-14.65-52.75-14.46,52.85,29.11-.1Z"/>
+      <path d="M684.93,613.62h-44.6s-8.97,30.55-8.97,30.55l-29.09-.19,23.27-78.25,23.33-77.44,28.85.13,13.57,47.59,30.54,107.79-28.63.4-8.29-30.58ZM677.29,585.57l-14.31-52.43-15.04,52.33,29.36.1Z"/>
+      <polygon points="932.8 579.46 886.07 579.68 886.17 617.29 944.65 617.34 944.52 644.19 858.15 644.22 858.16 488.3 944.54 488.23 944.59 515.56 886.11 515.72 885.99 552.15 932.7 552.28 932.8 579.46"/>
     </symbol>
     <symbol id="i-wa" viewBox="0 0 24 24">
       <path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3Z"/>
@@ -40,426 +61,525 @@
       <path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.1 8.2c-.1-1.5-.4-2.8-1.5-3.8s-2.3-1.4-3.8-1.5c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.8 1.4S3 6.6 2.9 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.8s2.3 1.4 3.8 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.8-1.5 1-1 1.4-2.3 1.5-3.8.1-1.5.1-6 0-7.5Zm-2 9.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.4.4s-4.2.1-5.4-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.4s-.1-4.2.4-5.4a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.4-.4s4.2-.1 5.4.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.4s.1 4.2-.4 5.4Z"/>
     </symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24">
-      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
     </symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </svg>
 
   <header class="header" data-header>
-    <div class="header-bar">
+    <div class="wrap header-bar">
       <a class="brand" href="#inicio" aria-label="3D Garage, inicio">
         <svg class="brand-iso" aria-hidden="true"><use href="#iso"/></svg>
         <svg class="brand-word" aria-hidden="true"><use href="#wordmark"/></svg>
       </a>
       <nav class="nav" id="nav" aria-label="Navegación principal" data-nav>
         <a href="#trabajos">Trabajos</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a>
-        <a href="#materiales">Materiales</a>
-        <a class="nav-ig" href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg> @3d_garage.pe
-        </a>
-        <a class="btn btn-accent nav-wa" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp
-        </a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cómo cotizar</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn-yellow nav-wa" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
       </nav>
-      <a class="btn btn-accent btn-sm header-cta" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener">
-        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar
-      </a>
+      <a class="btn btn-ink btn-sm header-cta" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu-btn>
-        <span class="sr-only">Abrir menú</span>
-        <span class="menu-lines" aria-hidden="true"></span>
+        <span class="sr-only">Abrir menú</span><span class="menu-lines" aria-hidden="true"></span>
       </button>
     </div>
   </header>
 
   <main id="contenido">
 
-    <!-- Inicio -->
-    <section class="hero" id="inicio">
-      <div class="hero-text">
-        <p class="label">Escaneo 3D · Diseño · Impresión 3D · Lima, Perú</p>
-        <h1>Si la pieza <br>no existe, <span>la fabricamos.</span></h1>
-        <p class="lead">Escaneamos tu vehículo, diseñamos la pieza a medida y la imprimimos en 3D en el material que el uso pide. Para autos, motos, bicicletas y scooters.</p>
-        <div class="hero-actions">
-          <a class="btn btn-accent" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp
-          </a>
-          <a class="btn btn-ghost" href="#trabajos">Ver trabajos</a>
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker tag"><span>Impresión 3D</span><span>Piezas para autos y motos</span><span>Lima, Perú</span></p>
+          <h1 id="hero-title">Si la pieza <br>no existe, <br><span class="hl">la fabricamos.</span></h1>
+          <p class="hero-lead">Escaneamos tu vehículo, diseñamos la pieza sobre su forma real y la imprimimos en 3D. Body kits, repuestos que ya no se venden, soportes y adaptaciones.</p>
+          <div class="hero-actions">
+            <a class="btn btn-yellow" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
+            <a class="btn btn-line" href="#trabajos">Ver trabajos <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="hero-proof">
+            <li><b>18</b> trabajos reales</li>
+            <li><b>11</b> marcas de autos y motos</li>
+            <li>De <b>una pieza</b> a series cortas</li>
+          </ul>
         </div>
-        <ul class="hero-tags" aria-label="Tipos de vehículo">
-          <li>Autos</li><li>Motos</li><li>Bicicletas</li><li>Scooters</li>
-        </ul>
+        <figure class="scan" data-scan>
+          <img src="assets/media/escaneo-marcadores-01.webp" width="1200" height="1600" alt="Frontal de un auto con marcadores de escaneo 3D pegados en la carrocería" fetchpriority="high">
+          <canvas aria-hidden="true"></canvas>
+          <span class="scan-line" aria-hidden="true"></span>
+          <span class="scan-corners" aria-hidden="true"><span></span></span>
+          <span class="scan-hud tag" aria-hidden="true"><span data-scan-readout data-label="Escaneando" data-done="Escaneo completo">Escaneo</span><span class="scan-hint">Pasa el cursor</span></span>
+          <figcaption class="scan-caption tag"><b>Marcadores de escaneo</b> sobre la carrocería</figcaption>
+        </figure>
       </div>
-      <figure class="hero-media">
-        <img src="assets/media/4runner-hero-01.webp" width="1350" height="1800" alt="Toyota 4Runner con una pieza exterior de 3D Garage en prueba de montaje" fetchpriority="high">
-        <figcaption><span>Toyota 4Runner</span> Pieza exterior, prueba montada</figcaption>
-      </figure>
     </section>
 
-    <!-- Servicios -->
-    <section class="section" id="servicios" aria-labelledby="servicios-titulo">
+    <div class="ticker" aria-label="Vehículos en los que trabajamos">
+      <div class="ticker-track">
+        <ul><li>Mitsubishi Evo</li><li>Volkswagen Bora</li><li>Toyota 4Runner</li><li>Fiat 600</li><li>Porsche Macan</li><li>Mitsubishi Outlander</li><li>BMW Serie 1</li><li>Honda</li><li>Triumph</li><li>Yamaha</li><li>Kawasaki</li><li>BMW Motorrad</li><li>Lambretta</li></ul>
+        <ul aria-hidden="true"><li>Mitsubishi Evo</li><li>Volkswagen Bora</li><li>Toyota 4Runner</li><li>Fiat 600</li><li>Porsche Macan</li><li>Mitsubishi Outlander</li><li>BMW Serie 1</li><li>Honda</li><li>Triumph</li><li>Yamaha</li><li>Kawasaki</li><li>BMW Motorrad</li><li>Lambretta</li></ul>
+      </div>
+    </div>
+
+    <section class="section wrap" id="resolvemos" aria-labelledby="resolvemos-title">
       <div class="section-head">
-        <p class="label">01 / Servicios</p>
-        <h2 id="servicios-titulo">Qué hacemos</h2>
+        <p class="tag">01 · Qué resolvemos</p>
+        <h2 id="resolvemos-title">Llegas con un problema. Te vas con la pieza.</h2>
+        <p>No necesitas planos ni la pieza original. Con fotos y medidas ya podemos evaluar si se puede fabricar.</p>
       </div>
-      <ol class="services">
-        <li class="service">
-          <span class="service-n">01</span>
-          <h3>Piezas exteriores y body kits</h3>
-          <p>Diseñadas sobre la forma real del vehículo, para que calcen y se vean como parte de él.</p>
-          <a class="link" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza exterior o un body kit." target="_blank" rel="noopener">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <ul class="problems">
+        <li class="problem" data-reveal>
+          <div class="problem-media"><img src="assets/media/lambretta-01-800.webp" alt="Pieza frontal impresa sobre el escudo de una Lambretta" loading="lazy" decoding="async"></div>
+          <p class="tag">Repuestos</p>
+          <h3>Se rompió y ya no se vende.</h3>
+          <p>Reconstruimos piezas descontinuadas o difíciles de conseguir a partir de la original, de fotos o de un escaneo.</p>
+          <a class="link" href="#trabajo-lambretta" data-open-work>Ver el frontal de Lambretta <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
-        <li class="service">
-          <span class="service-n">02</span>
-          <h3>Repuestos y réplicas</h3>
-          <p>Cuando la pieza se rompió o ya no se consigue, la reconstruimos. También en series cortas.</p>
-          <a class="link" href="https://wa.me/51930223027" data-wa="Hola, necesito replicar o reemplazar una pieza." target="_blank" rel="noopener">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <li class="problem" data-reveal>
+          <div class="problem-media"><img src="assets/media/outlander-01-800.webp" alt="Guardafango negro montado en una camioneta Mitsubishi Outlander" loading="lazy" decoding="async"></div>
+          <p class="tag">Exterior</p>
+          <h3>Quieres que se vea distinto.</h3>
+          <p>Body kits, guardafangos, alerones y labios diseñados sobre la carrocería para que calcen como parte del vehículo.</p>
+          <a class="link" href="#trabajo-outlander" data-open-work>Ver el guardafango <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
-        <li class="service">
-          <span class="service-n">03</span>
-          <h3>Soportes y adaptaciones</h3>
-          <p>Para montar pantallas, luces, cornetas o electrónica donde el vehículo no trae espacio.</p>
-          <a class="link" href="https://wa.me/51930223027" data-wa="Hola, necesito un soporte o una adaptación para mi vehículo." target="_blank" rel="noopener">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <li class="problem" data-reveal>
+          <div class="problem-media"><img src="assets/media/evo-01-800.webp" alt="Consola central impresa con relojes y panel de interruptores en un Mitsubishi Evo" loading="lazy" decoding="async"></div>
+          <p class="tag">Interior y montaje</p>
+          <h3>No hay dónde montarlo.</h3>
+          <p>Consolas, marcos y soportes para pantallas, relojes, luces o electrónica, hechos a la medida del espacio que tienes.</p>
+          <a class="link" href="#trabajo-evo" data-open-work>Ver la consola del Evo <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
-        <li class="service">
-          <span class="service-n">04</span>
-          <h3>Escaneo 3D</h3>
-          <p>Capturamos la geometría de la pieza o del vehículo como base exacta para diseñar.</p>
-          <a class="link" href="https://wa.me/51930223027" data-wa="Hola, quiero consultar por un escaneo 3D." target="_blank" rel="noopener">Consultar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Caso destacado -->
-    <section class="section feature" id="caso" aria-labelledby="caso-titulo">
-      <div class="section-head">
-        <p class="label">02 / Un caso de principio a fin</p>
-        <h2 id="caso-titulo">Toyota 4Runner</h2>
-        <p class="section-sub">Una pieza exterior diseñada sobre la geometría real de la camioneta: del escaneo a la prueba montada.</p>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-media">
-            <img src="assets/media/4runner-escaneo-01.webp" width="900" height="1200" alt="Escaneo 3D del frontal de la Toyota 4Runner en pantalla" loading="lazy" class="crop-scan">
-          </div>
-          <p class="step-n">01</p>
-          <h3>Escaneo</h3>
-          <p>Capturamos el frontal para diseñar sobre la forma real.</p>
-        </li>
-        <li class="step">
-          <div class="step-media">
-            <img src="assets/media/4runner-cad-01.webp" width="900" height="1200" alt="Modelo 3D de la pieza exterior en el software de diseño" loading="lazy" class="crop-cad">
-          </div>
-          <p class="step-n">02</p>
-          <h3>Diseño</h3>
-          <p>Modelamos la pieza en 3D, ajustada a cada curva.</p>
-        </li>
-        <li class="step">
-          <div class="step-media">
-            <video src="assets/media/4runner-impresion-01.mp4" poster="assets/media/4runner-impresion-poster-01.webp" width="960" height="1706" autoplay muted loop playsinline preload="metadata" aria-label="Impresora 3D fabricando la pieza"></video>
-          </div>
-          <p class="step-n">03</p>
-          <h3>Fabricación</h3>
-          <p>La imprimimos en 3D en el material adecuado.</p>
-        </li>
-        <li class="step">
-          <div class="step-media">
-            <img src="assets/media/4runner-montada-01.webp" width="900" height="1200" alt="Pieza montada en el frontal de la Toyota 4Runner" loading="lazy">
-          </div>
-          <p class="step-n">04</p>
-          <h3>Prueba</h3>
-          <p>La montamos en el vehículo para validar el calce.</p>
-        </li>
-      </ol>
-      <div class="feature-cta">
-        <p>¿Tienes un proyecto parecido?</p>
-        <a class="btn btn-accent" href="https://wa.me/51930223027" data-wa="Hola, vi el caso de la Toyota 4Runner en su web y quiero algo similar para mi vehículo." target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Quiero algo así
-        </a>
-      </div>
-    </section>
-
-    <!-- Trabajos -->
-    <section class="section" id="trabajos" aria-labelledby="trabajos-titulo">
-      <div class="section-head section-head-row">
-        <div>
-          <p class="label">03 / Portafolio</p>
-          <h2 id="trabajos-titulo">Trabajos</h2>
-        </div>
-        <div class="filters" role="group" aria-label="Filtrar trabajos" data-filters>
-          <button type="button" aria-pressed="true" data-filter="todos">Todos</button>
-          <button type="button" aria-pressed="false" data-filter="autos">Autos</button>
-          <button type="button" aria-pressed="false" data-filter="motos">Motos</button>
-          <button type="button" aria-pressed="false" data-filter="otros">Bicis y scooters</button>
-        </div>
-      </div>
-
-      <ul class="works" data-works>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="4runner-montada-01.webp|4runner-hero-01.webp|4runner-cad-01.webp"
-            data-alts="Pieza montada en el frontal de la Toyota 4Runner|Toyota 4Runner con la pieza en prueba|Modelo 3D de la pieza">
-            <span class="work-img"><img src="assets/media/4runner-montada-01.webp" width="900" height="1200" alt="Pieza montada en el frontal de la Toyota 4Runner" loading="lazy"></span>
-            <span class="work-meta">Auto · Exterior</span>
-            <span class="work-title">Toyota 4Runner</span>
-            <span class="work-text">Pieza exterior diseñada sobre el escaneo del frontal.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="fiat600-proceso-02.webp|fiat600-proceso-01.webp"
-            data-alts="Ajuste de una pieza del body kit sobre el Fiat 600|Prueba de volumen sobre el Fiat 600">
-            <span class="work-img"><img src="assets/media/fiat600-proceso-02.webp" width="900" height="1600" alt="Ajuste de una pieza del body kit sobre el Fiat 600" loading="lazy"><span class="badge">En proceso</span></span>
-            <span class="work-meta">Auto · Body kit</span>
-            <span class="work-title">Fiat 600</span>
-            <span class="work-text">Body kit completo: prueba de volumen y ajuste sobre el auto.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="motos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="yamaha-protector-01.webp|yamaha-protector-02.webp"
-            data-alts="Prototipo del protector montado sobre la tapa de motor Yamaha|Tapa de motor Yamaha junto al modelo 3D del protector">
-            <span class="work-img"><img src="assets/media/yamaha-protector-01.webp" width="1013" height="1800" alt="Prototipo del protector montado sobre la tapa de motor Yamaha" loading="lazy"></span>
-            <span class="work-meta">Moto · Protección</span>
-            <span class="work-title">Protector de motor Yamaha</span>
-            <span class="work-text">Diseñado sobre la tapa original, con prototipo de prueba.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="porsche-macan-01.webp"
-            data-alts="Porsche Macan con una pieza exterior a medida">
-            <span class="work-img"><img src="assets/media/porsche-macan-01.webp" width="1350" height="1800" alt="Porsche Macan con una pieza exterior a medida" loading="lazy"></span>
-            <span class="work-meta">Auto · Exterior</span>
-            <span class="work-title">Porsche Macan</span>
-            <span class="work-text">Pieza exterior a medida para el frontal.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="motos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="bmw-luces-02.webp|bmw-luces-01.webp"
-            data-alts="Soportes impresos en 3D para luces de moto BMW|Soporte de luces junto a su modelo 3D">
-            <span class="work-img"><img src="assets/media/bmw-luces-02.webp" width="1800" height="1350" alt="Soportes impresos en 3D para luces de moto BMW" loading="lazy"></span>
-            <span class="work-meta">Moto · Soportes</span>
-            <span class="work-title">Soporte de luces BMW</span>
-            <span class="work-text">Soportes a medida para montar luces en la moto.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="evo-proyecto-01.webp"
-            data-alts="Soporte de tablero con pantalla Haltech en un Mitsubishi Evo">
-            <span class="work-img"><img src="assets/media/evo-proyecto-01.webp" width="1050" height="1400" alt="Soporte de tablero con pantalla Haltech en un Mitsubishi Evo" loading="lazy"></span>
-            <span class="work-meta">Auto · Interior</span>
-            <span class="work-title">Mitsubishi Evo</span>
-            <span class="work-text">Soporte de tablero para una pantalla Haltech.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="mitsubishi-body-kit-01.webp"
-            data-alts="Pieza de body kit para Mitsubishi recién impresa">
-            <span class="work-img"><img src="assets/media/mitsubishi-body-kit-01.webp" width="900" height="1600" alt="Pieza de body kit para Mitsubishi recién impresa" loading="lazy"></span>
-            <span class="work-meta">Auto · Body kit</span>
-            <span class="work-title">Mitsubishi</span>
-            <span class="work-text">Pieza de body kit impresa a escala real.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="motos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="triumph-carenado-01.webp"
-            data-alts="Carenado a medida para el faro de una moto Triumph">
-            <span class="work-img"><img src="assets/media/triumph-carenado-01.webp" width="788" height="1400" alt="Carenado a medida para el faro de una moto Triumph" loading="lazy"></span>
-            <span class="work-meta">Moto · Carenado</span>
-            <span class="work-title">Carenado Triumph</span>
-            <span class="work-text">Carenado a medida para el faro delantero.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="parrilla-accesorio-01.webp"
-            data-alts="Consola a medida con marco para radio y salidas de aire">
-            <span class="work-img"><img src="assets/media/parrilla-accesorio-01.webp" width="900" height="1600" alt="Consola a medida con marco para radio y salidas de aire" loading="lazy"></span>
-            <span class="work-meta">Auto · Interior</span>
-            <span class="work-title">Consola para radio</span>
-            <span class="work-text">Marco a medida para una radio con pantalla.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="motos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="kawasaki-corneta-01.webp"
-            data-alts="Adaptación impresa en 3D para una corneta de moto Kawasaki">
-            <span class="work-img"><img src="assets/media/kawasaki-corneta-01.webp" width="1280" height="1280" alt="Adaptación impresa en 3D para una corneta de moto Kawasaki" loading="lazy"></span>
-            <span class="work-meta">Moto · Adaptación</span>
-            <span class="work-title">Corneta Kawasaki</span>
-            <span class="work-text">Adaptación para montar una corneta.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="ecu-cajas-01.webp"
-            data-alts="Cuatro cajas para ECU impresas en 3D">
-            <span class="work-img"><img src="assets/media/ecu-cajas-01.webp" width="900" height="1600" alt="Cuatro cajas para ECU impresas en 3D" loading="lazy"></span>
-            <span class="work-meta">Auto · Electrónica</span>
-            <span class="work-title">Cajas para ECU</span>
-            <span class="work-text">Carcasas a medida, fabricadas en serie corta.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="autos">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="bmw-serie1-proyecto-01.webp"
-            data-alts="BMW Serie 1 en el taller">
-            <span class="work-img"><img src="assets/media/bmw-serie1-proyecto-01.webp" width="1013" height="1800" alt="BMW Serie 1 en el taller" loading="lazy"></span>
-            <span class="work-meta">Auto · A medida</span>
-            <span class="work-title">BMW Serie 1</span>
-            <span class="work-text">Proyecto a medida para el exterior.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="otros">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="bicicleta-grips-01.webp"
-            data-alts="Puños morados impresos en 3D montados en una bicicleta">
-            <span class="work-img"><img src="assets/media/bicicleta-grips-01.webp" width="1350" height="1800" alt="Puños morados impresos en 3D montados en una bicicleta" loading="lazy"></span>
-            <span class="work-meta">Bicicleta · Accesorio</span>
-            <span class="work-title">Puños personalizados</span>
-            <span class="work-text">Puños impresos a medida para bicicleta.</span>
-          </button>
-        </li>
-        <li class="work" data-cat="otros">
-          <button class="work-btn" type="button" aria-haspopup="dialog"
-            data-images="scooter-pieza-01.webp"
-            data-alts="Cubierta impresa en 3D montada en un scooter">
-            <span class="work-img"><img src="assets/media/scooter-pieza-01.webp" width="1350" height="1800" alt="Cubierta impresa en 3D montada en un scooter" loading="lazy"></span>
-            <span class="work-meta">Scooter · Funcional</span>
-            <span class="work-title">Pieza para scooter</span>
-            <span class="work-text">Cubierta funcional a medida.</span>
-          </button>
+        <li class="problem" data-reveal>
+          <div class="problem-media"><img src="assets/media/bmw-luces-02-800.webp" alt="Varios soportes impresos en negro sobre una mesa de trabajo" loading="lazy" decoding="async"></div>
+          <p class="tag">Series cortas</p>
+          <h3>Necesitas varias iguales.</h3>
+          <p>Cuando la pieza ya funciona, fabricamos más unidades iguales: soportes, carcasas y cajas.</p>
+          <a class="link" href="#trabajo-bmw-luces" data-open-work>Ver los soportes <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
       </ul>
     </section>
 
-    <!-- Proceso -->
-    <section class="section" id="proceso" aria-labelledby="proceso-titulo">
+    <section class="section on-bay story" id="proceso" aria-labelledby="proceso-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="tag">02 · Proceso</p>
+          <h2 id="proceso-title">Del escaneo a la pieza instalada.</h2>
+          <p>Cada pieza pasa por las mismas cuatro etapas. Estas son tomas reales del taller.</p>
+        </div>
+        <div class="story-grid">
+          <div class="story-media" data-story-media>
+            <img class="is-on" src="assets/media/escaneo-marcadores-02.webp" alt="Marcadores de escaneo en el lateral de un auto" loading="lazy" decoding="async">
+            <video data-src="assets/media/v-diseno-bora.mp4" poster="assets/media/v-diseno-bora-poster.webp" muted loop playsinline preload="none" aria-label="Diseño de una toma de aire sobre el escaneo de un parachoques"></video>
+            <video data-src="assets/media/v-impresion-camara.mp4" poster="assets/media/v-impresion-camara-poster.webp" muted loop playsinline preload="none" aria-label="Piezas imprimiéndose dentro de una impresora 3D"></video>
+            <video data-src="assets/media/v-bora-montada.mp4" poster="assets/media/v-bora-montada-poster.webp" muted loop playsinline preload="none" aria-label="Toma de aire instalada en un Volkswagen Bora"></video>
+            <span class="story-stamp tag" data-story-stamp>Toma real</span>
+          </div>
+          <ol class="story-steps">
+            <li class="story-step is-on" data-step="0">
+              <div class="step-media"><img src="assets/media/escaneo-marcadores-02-800.webp" alt="Marcadores de escaneo en el lateral de un auto" loading="lazy" decoding="async"></div>
+              <p class="tag">Etapa 1 de 4</p>
+              <h3>Escanear</h3>
+              <p>Capturamos la forma exacta del vehículo o de la pieza. Los marcadores le dan al escáner puntos de referencia sobre la carrocería.</p>
+            </li>
+            <li class="story-step" data-step="1">
+              <div class="step-media"><video data-src="assets/media/v-diseno-bora.mp4" poster="assets/media/v-diseno-bora-poster.webp" muted loop playsinline preload="none" aria-label="Diseño de una toma de aire sobre el escaneo de un parachoques"></video></div>
+              <p class="tag">Etapa 2 de 4</p>
+              <h3>Diseñar</h3>
+              <p>Modelamos la pieza encima del escaneo, así cada curva y cada anclaje coincide con el vehículo real. En la toma: la rejilla de un VW Bora sobre su parachoques escaneado.</p>
+            </li>
+            <li class="story-step" data-step="2">
+              <div class="step-media"><video data-src="assets/media/v-impresion-camara.mp4" poster="assets/media/v-impresion-camara-poster.webp" muted loop playsinline preload="none" aria-label="Piezas imprimiéndose dentro de una impresora 3D"></video></div>
+              <p class="tag">Etapa 3 de 4</p>
+              <h3>Imprimir</h3>
+              <p>Fabricamos en impresión 3D, capa por capa, con el material que pide el uso: sol, calor, golpes o esfuerzo.</p>
+            </li>
+            <li class="story-step" data-step="3">
+              <div class="step-media"><video data-src="assets/media/v-bora-montada.mp4" poster="assets/media/v-bora-montada-poster.webp" muted loop playsinline preload="none" aria-label="Toma de aire instalada en un Volkswagen Bora"></video></div>
+              <p class="tag">Etapa 4 de 4</p>
+              <h3>Probar e instalar</h3>
+              <p>Probamos el calce sobre el vehículo. Si algo hay que ajustar, se corrige en el modelo antes de la pieza final.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="story-cta">
+          <p>¿Tienes una pieza en mente?</p>
+          <a class="btn btn-yellow" href="https://wa.me/51930223027" data-wa="Hola, vi su proceso y quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="trabajos" aria-labelledby="trabajos-title">
       <div class="section-head">
-        <p class="label">04 / Cómo trabajamos</p>
-        <h2 id="proceso-titulo">De una foto a la pieza instalada</h2>
+        <p class="tag">03 · Trabajos</p>
+        <h2 id="trabajos-title">Piezas reales, en vehículos reales.</h2>
+        <p>Cada pieza se diseñó para un vehículo concreto. Toca un trabajo para ver las fotos, el video y el detalle.</p>
+      </div>
+      <div class="works-tools">
+        <div class="filters" role="group" aria-label="Filtrar trabajos" data-filters>
+          <button type="button" aria-pressed="true" data-filter="todos">Todos<span>18</span></button>
+          <button type="button" aria-pressed="false" data-filter="autos">Autos<span>11</span></button>
+          <button type="button" aria-pressed="false" data-filter="motos">Motos<span>5</span></button>
+          <button type="button" aria-pressed="false" data-filter="otros">Bicis y scooters<span>2</span></button>
+        </div>
+        <p class="works-count tag" data-works-count aria-live="polite"></p>
+      </div>
+      <ul class="works" data-works>
+        <li class="work is-wide" id="trabajo-evo" data-cat="autos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="evo-01|evo-06|v:v-evo-tablero|evo-02|evo-03|evo-04|evo-05" data-alts="Consola central impresa con relojes y panel de interruptores, montada en el Evo|Tablero con la pantalla Haltech en su marco impreso|Pantalla Haltech encendida en su marco del tablero|Consola central montada, vista de frente|Consola central impresa antes de montarla|Consola central impresa, vista lateral|Marco de la pantalla Haltech montado en el tablero" data-spec="Vehículo=Mitsubishi Lancer Evolution|Piezas=Consola central y marco de pantalla|Proceso=Medición, diseño CAD, impresión 3D y montaje">
+            <span class="work-media is-duo"><img src="assets/media/evo-01-800.webp" srcset="assets/media/evo-01-800.webp 800w, assets/media/evo-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Consola central impresa con relojes y panel de interruptores, montada en el Evo" loading="lazy" decoding="async"><img src="assets/media/evo-06-800.webp" srcset="assets/media/evo-06-800.webp 800w, assets/media/evo-06.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Tablero con la pantalla Haltech en su marco impreso" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag is-video">Video</span><span class="tag">7 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Interior</span><span class="tag work-n">Nº 01</span>
+              <span class="work-title">Consola y tablero para Mitsubishi Evo</span>
+              <span class="work-text">Consola central con relojes y panel de interruptores, y un marco para la pantalla Haltech en el tablero.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-bora" data-cat="autos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="v:v-bora-montada|v:v-diseno-bora|v:v-bora-rejilla" data-alts="Toma de aire con rejilla tipo panal instalada en el VW Bora|Diseño de la rejilla sobre el escaneo del parachoques en Fusion|Rejilla impresa presentada en el parachoques" data-spec="Vehículo=Volkswagen Bora|Pieza=Toma de aire con rejilla|Proceso=Escaneo 3D, diseño sobre el escaneo, impresión 3D">
+            <span class="work-media"><video data-src="assets/media/v-bora-montada.mp4" poster="assets/media/v-bora-montada-poster.webp" muted loop playsinline preload="none" aria-label="Toma de aire con rejilla tipo panal instalada en el VW Bora"></video>
+              <span class="work-badges"><span class="tag is-video">Video</span><span class="tag">3 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Exterior</span><span class="tag work-n">Nº 02</span>
+              <span class="work-title">Toma de aire para VW Bora</span>
+              <span class="work-text">Rejilla tipo panal diseñada sobre el escaneo del parachoques e instalada en el auto.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-4runner" data-cat="autos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="4runner-01|v:v-4runner-impresion|4runner-02|4runner-03" data-alts="Toyota 4Runner con la pieza frontal en prueba de montaje|Impresora 3D fabricando la pieza frontal|Frontal del 4Runner con la pieza montada|Vista del 4Runner con la pieza en prueba" data-spec="Vehículo=Toyota 4Runner|Pieza=Pieza exterior del frontal|Proceso=Escaneo 3D, diseño CAD, impresión 3D y prueba de montaje">
+            <span class="work-media"><img src="assets/media/4runner-01-800.webp" srcset="assets/media/4runner-01-800.webp 800w, assets/media/4runner-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Toyota 4Runner con la pieza frontal en prueba de montaje" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag is-video">Video</span><span class="tag">4 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Exterior</span><span class="tag work-n">Nº 03</span>
+              <span class="work-title">Pieza frontal para Toyota 4Runner</span>
+              <span class="work-text">Pieza exterior para el frontal, impresa en el taller y probada sobre la camioneta.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-triumph" data-cat="motos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="triumph-01|triumph-02|triumph-03|triumph-04|triumph-05" data-alts="Carenado impreso en negro mate alrededor del faro de la Triumph|Carenado delantero montado sobre el faro|Carenado delantero, vista lateral|Piezas del carenado en negro y en blanco|Detalle del faro dentro del carenado" data-spec="Vehículo=Triumph|Pieza=Carenado delantero|Proceso=Medición, diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/triumph-01-800.webp" srcset="assets/media/triumph-01-800.webp 800w, assets/media/triumph-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Carenado impreso en negro mate alrededor del faro de la Triumph" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">5 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Moto · Carenado</span><span class="tag work-n">Nº 04</span>
+              <span class="work-title">Carenado de faro para Triumph</span>
+              <span class="work-text">Carenado delantero hecho a la medida del faro original.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-yamaha" data-cat="motos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="yamaha-01|yamaha-02|yamaha-03|yamaha-04" data-alts="Prototipo morado del protector junto a la tapa de motor Yamaha|Prototipo del protector presentado sobre la tapa|Tapa de motor Yamaha junto al modelo 3D del protector|Protector preparado para imprimir en el programa de laminado" data-spec="Vehículo=Yamaha|Pieza=Protector de tapa de motor|Proceso=Diseño CAD, prototipo, impresión final">
+            <span class="work-media"><img src="assets/media/yamaha-01-800.webp" srcset="assets/media/yamaha-01-800.webp 800w, assets/media/yamaha-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Prototipo morado del protector junto a la tapa de motor Yamaha" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">4 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Moto · Protección</span><span class="tag work-n">Nº 05</span>
+              <span class="work-title">Protector de motor para Yamaha</span>
+              <span class="work-text">Protector diseñado sobre la tapa original, validado con un prototipo antes de la pieza final.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work is-wide" id="trabajo-fiat600" data-cat="autos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="fiat600-01|fiat600-04|fiat600-02|fiat600-03|fiat600-05" data-alts="Fiat 600 rojo con marcadores de escaneo en la carrocería|Alerón trasero en prueba sobre el Fiat 600|Alerón presentado sobre la luneta trasera|Detalle del alerón sobre la carrocería|Fiat 600 en el taller" data-spec="Vehículo=Fiat 600|Piezas=Body kit: alerón y piezas de carrocería|Estado=En desarrollo">
+            <span class="work-media is-duo"><img src="assets/media/fiat600-01-800.webp" srcset="assets/media/fiat600-01-800.webp 800w, assets/media/fiat600-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Fiat 600 rojo con marcadores de escaneo en la carrocería" loading="lazy" decoding="async"><img src="assets/media/fiat600-04-800.webp" srcset="assets/media/fiat600-04-800.webp 800w, assets/media/fiat600-04.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Alerón trasero en prueba sobre el Fiat 600" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag is-live">En proceso</span><span class="tag">5 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Body kit</span><span class="tag work-n">Nº 06</span>
+              <span class="work-title">Body kit para Fiat 600</span>
+              <span class="work-text">Alerón y piezas de carrocería en desarrollo, probadas directamente sobre el auto.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-lambretta" data-cat="motos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="lambretta-01|lambretta-02|lambretta-03" data-alts="Pieza frontal morada impresa sobre el escudo de la Lambretta|Frontal de la Lambretta con la pieza montada|Escaneo del frontal de la Lambretta en pantalla" data-spec="Vehículo=Lambretta|Pieza=Pieza frontal|Proceso=Escaneo 3D, diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/lambretta-01-800.webp" srcset="assets/media/lambretta-01-800.webp 800w, assets/media/lambretta-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Pieza frontal morada impresa sobre el escudo de la Lambretta" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">3 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Moto · Repuesto</span><span class="tag work-n">Nº 07</span>
+              <span class="work-title">Frontal para Lambretta</span>
+              <span class="work-text">Pieza frontal para un scooter clásico, diseñada sobre su forma real.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-outlander" data-cat="autos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="outlander-01|outlander-02|outlander-03|outlander-04" data-alts="Guardafango negro montado en la Mitsubishi Outlander|Prueba del guardafango en blanco sobre la camioneta|Guardafango impreso en blanco, recién salido de la impresora|Guardafango impreso en el taller" data-spec="Vehículo=Mitsubishi Outlander|Pieza=Guardafango delantero|Proceso=Diseño CAD, prueba sobre el vehículo, impresión final">
+            <span class="work-media"><img src="assets/media/outlander-01-800.webp" srcset="assets/media/outlander-01-800.webp 800w, assets/media/outlander-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Guardafango negro montado en la Mitsubishi Outlander" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">4 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Body kit</span><span class="tag work-n">Nº 08</span>
+              <span class="work-title">Guardafango para Mitsubishi Outlander</span>
+              <span class="work-text">Guardafango ensanchado: de la prueba en blanco a la pieza montada.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-macan" data-cat="autos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="macan-01|macan-02" data-alts="Porsche Macan azul con el prototipo del labio delantero en el piso|Prototipo del labio delantero bajo el parachoques del Macan" data-spec="Vehículo=Porsche Macan|Pieza=Labio delantero|Proceso=Diseño CAD, prototipo y prueba sobre el auto">
+            <span class="work-media"><img src="assets/media/macan-01-800.webp" srcset="assets/media/macan-01-800.webp 800w, assets/media/macan-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Porsche Macan azul con el prototipo del labio delantero en el piso" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">2 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Exterior</span><span class="tag work-n">Nº 09</span>
+              <span class="work-title">Labio delantero para Porsche Macan</span>
+              <span class="work-text">Prototipo del labio delantero presentado sobre el parachoques para validar la forma.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-bmw-luces" data-cat="motos" data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="bmw-luces-01|bmw-luces-02|bmw-luces-03|bmw-luces-04" data-alts="Soporte de luces impreso en negro|Soportes y piezas impresas sobre la mesa de trabajo|Soporte de luces en la mano junto a su modelo 3D|Soportes terminados" data-spec="Vehículo=BMW (moto)|Pieza=Soportes de luces|Proceso=Diseño CAD, impresión 3D en serie corta">
+            <span class="work-media"><img src="assets/media/bmw-luces-01-800.webp" srcset="assets/media/bmw-luces-01-800.webp 800w, assets/media/bmw-luces-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Soporte de luces impreso en negro" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">4 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Moto · Soportes</span><span class="tag work-n">Nº 10</span>
+              <span class="work-title">Soportes de luces para moto BMW</span>
+              <span class="work-text">Soportes a medida para montar luces adicionales, fabricados en varias unidades.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work is-wide" id="trabajo-ductos" data-cat="autos" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="ductos-01|ductos-04|ductos-02|ductos-03" data-alts="Ducto doble de admisión impreso en negro|Ducto de admisión con su brida de montaje|Ducto de admisión, vista superior|Ducto de admisión, vista lateral" data-spec="Pieza=Ductos de admisión de aire|Proceso=Diseño CAD, impresión 3D">
+            <span class="work-media is-duo"><img src="assets/media/ductos-01-800.webp" srcset="assets/media/ductos-01-800.webp 800w, assets/media/ductos-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Ducto doble de admisión impreso en negro" loading="lazy" decoding="async"><img src="assets/media/ductos-04-800.webp" srcset="assets/media/ductos-04-800.webp 800w, assets/media/ductos-04.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Ducto de admisión con su brida de montaje" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">4 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Admisión</span><span class="tag work-n">Nº 11</span>
+              <span class="work-title">Ductos de admisión de aire</span>
+              <span class="work-text">Ductos dobles impresos en una sola pieza, con su brida de montaje.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-serie1" data-cat="autos" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="serie1-01|serie1-02|serie1-03" data-alts="Alerón trasero montado sobre el BMW Serie 1|Maletero del BMW Serie 1 con el alerón en prueba|BMW Serie 1 en el taller" data-spec="Vehículo=BMW Serie 1|Pieza=Alerón trasero|Proceso=Diseño CAD, impresión 3D y prueba de montaje">
+            <span class="work-media"><img src="assets/media/serie1-01-800.webp" srcset="assets/media/serie1-01-800.webp 800w, assets/media/serie1-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Alerón trasero montado sobre el BMW Serie 1" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">3 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Exterior</span><span class="tag work-n">Nº 12</span>
+              <span class="work-title">Alerón para BMW Serie 1</span>
+              <span class="work-text">Alerón trasero diseñado para la tapa del maletero.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-honda" data-cat="autos" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="v:v-honda-tablero" data-alts="Carcasa impresa junto al tablero de instrumentos Honda" data-spec="Vehículo=Honda|Pieza=Carcasa del tablero de instrumentos|Proceso=Medición, diseño CAD, impresión 3D">
+            <span class="work-media"><video data-src="assets/media/v-honda-tablero.mp4" poster="assets/media/v-honda-tablero-poster.webp" muted loop playsinline preload="none" aria-label="Carcasa impresa junto al tablero de instrumentos Honda"></video>
+              <span class="work-badges"><span class="tag is-video">Video</span><span class="tag">1 archivo</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Interior</span><span class="tag work-n">Nº 13</span>
+              <span class="work-title">Carcasa de tablero para Honda</span>
+              <span class="work-text">Carcasa a medida para el tablero de instrumentos.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-radio" data-cat="autos" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="radio-01|radio-02|radio-03" data-alts="Consola impresa con la radio y las salidas de aire|Consola con la radio montada, vista de frente|Consola con la radio, vista lateral" data-spec="Pieza=Consola para radio con salidas de aire|Proceso=Medición, diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/radio-01-800.webp" srcset="assets/media/radio-01-800.webp 800w, assets/media/radio-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Consola impresa con la radio y las salidas de aire" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">3 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Interior</span><span class="tag work-n">Nº 14</span>
+              <span class="work-title">Consola para radio</span>
+              <span class="work-text">Marco a medida para una radio con pantalla, con las salidas de aire integradas.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-reloj" data-cat="autos" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="reloj-01|reloj-02|reloj-03" data-alts="Reloj de medición montado en su soporte impreso|Tres soportes impresos|Soporte con el reloj instalado" data-spec="Pieza=Soporte para reloj de medición|Proceso=Diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/reloj-01-800.webp" srcset="assets/media/reloj-01-800.webp 800w, assets/media/reloj-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Reloj de medición montado en su soporte impreso" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">3 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Auto · Interior</span><span class="tag work-n">Nº 15</span>
+              <span class="work-title">Soporte de reloj</span>
+              <span class="work-text">Soporte para montar un reloj de medición en la toma de aire.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-kawasaki" data-cat="motos" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="kawasaki-01|kawasaki-02|kawasaki-03" data-alts="Adaptador blanco montado dentro de la caja de admisión|Caja de admisión con el adaptador, vista lateral|Adaptador en la caja de admisión abierta" data-spec="Vehículo=Kawasaki|Pieza=Adaptador para la caja de admisión|Proceso=Diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/kawasaki-01-800.webp" srcset="assets/media/kawasaki-01-800.webp 800w, assets/media/kawasaki-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Adaptador blanco montado dentro de la caja de admisión" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">3 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Moto · Adaptación</span><span class="tag work-n">Nº 16</span>
+              <span class="work-title">Adaptador para moto Kawasaki</span>
+              <span class="work-text">Adaptador blanco impreso para la caja de admisión.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-grips" data-cat="otros" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="grips-01|v:v-grips-impresion" data-alts="Puños morados montados en el manubrio de una bicicleta|Impresora 3D fabricando un puño" data-spec="Vehículo=Bicicleta|Pieza=Puños|Proceso=Diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/grips-01-800.webp" srcset="assets/media/grips-01-800.webp 800w, assets/media/grips-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Puños morados montados en el manubrio de una bicicleta" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag is-video">Video</span><span class="tag">2 archivos</span></span></span>
+            <span class="work-info">
+              <span class="tag">Bicicleta · Accesorio</span><span class="tag work-n">Nº 17</span>
+              <span class="work-title">Puños para bicicleta</span>
+              <span class="work-text">Puños impresos a medida en material flexible.</span>
+            </span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-scooter" data-cat="otros" data-more hidden data-reveal>
+          <button class="work-btn" type="button" aria-haspopup="dialog"
+            data-media="scooter-01" data-alts="Cubierta impresa montada en la columna de un scooter" data-spec="Vehículo=Scooter eléctrico|Pieza=Cubierta|Proceso=Medición, diseño CAD, impresión 3D">
+            <span class="work-media"><img src="assets/media/scooter-01-800.webp" srcset="assets/media/scooter-01-800.webp 800w, assets/media/scooter-01.webp 1600w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 33vw" alt="Cubierta impresa montada en la columna de un scooter" loading="lazy" decoding="async">
+              <span class="work-badges"><span class="tag">1 archivo</span></span></span>
+            <span class="work-info">
+              <span class="tag">Scooter · Funcional</span><span class="tag work-n">Nº 18</span>
+              <span class="work-title">Cubierta para scooter</span>
+              <span class="work-text">Cubierta funcional a medida para la columna del scooter.</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+      <div class="works-more">
+        <button class="btn btn-line" type="button" data-show-more>Ver los 18 trabajos <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="cotizar" aria-labelledby="cotizar-title">
+      <div class="section-head">
+        <p class="tag">04 · Cómo cotizar</p>
+        <h2 id="cotizar-title">Una foto basta para empezar.</h2>
+        <p>La mayoría de pedidos empieza con una foto de la pieza rota o del lugar donde va la nueva.</p>
       </div>
       <div class="process">
         <ol class="process-list">
-          <li><span>01</span><div><h3>Nos escribes</h3><p>Por WhatsApp, con fotos de la pieza o de la zona donde va.</p></div></li>
-          <li><span>02</span><div><h3>Evaluamos y cotizamos</h3><p>Te decimos si es viable, qué material conviene y cuánto cuesta.</p></div></li>
-          <li><span>03</span><div><h3>Escaneamos y diseñamos</h3><p>Medimos o escaneamos, y modelamos la pieza en 3D.</p></div></li>
-          <li><span>04</span><div><h3>Probamos</h3><p>Validamos forma y calce con un prototipo antes de la pieza final.</p></div></li>
-          <li><span>05</span><div><h3>Fabricamos</h3><p>Imprimimos la pieza final, lista para instalar.</p></div></li>
+          <li data-reveal><span class="n">01</span><div><h3>Nos escribes</h3><p>Por WhatsApp, con lo que necesitas y para qué vehículo.</p></div></li>
+          <li data-reveal><span class="n">02</span><div><h3>Nos mandas fotos y medidas</h3><p>Si tienes la pieza original o una parecida, mejor: sirve de referencia o para escanearla.</p></div></li>
+          <li data-reveal><span class="n">03</span><div><h3>Te damos una propuesta</h3><p>Te decimos si es viable, qué material conviene, cuánto cuesta y en cuánto tiempo.</p></div></li>
+          <li data-reveal><span class="n">04</span><div><h3>Diseñamos y probamos</h3><p>Escaneamos o medimos, modelamos y validamos el calce antes de fabricar.</p></div></li>
+          <li data-reveal><span class="n">05</span><div><h3>Fabricamos</h3><p>Imprimimos la pieza final, lista para instalar.</p></div></li>
         </ol>
-        <aside class="checklist" aria-labelledby="checklist-titulo">
-          <h3 id="checklist-titulo">Para cotizar más rápido, envíanos:</h3>
-          <ul>
-            <li>Fotos de la pieza o de la zona, desde varios ángulos.</li>
-            <li>Marca, modelo y año del vehículo.</li>
-            <li>Medidas aproximadas, si las tienes.</li>
-            <li>Para qué la vas a usar: exterior, interior o motor.</li>
-          </ul>
-          <a class="btn btn-accent" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza. Mi vehículo es: [marca, modelo y año]. Necesito: [pieza]." target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Enviar por WhatsApp
-          </a>
+        <aside class="send" aria-labelledby="send-title">
+          <div class="hazard" aria-hidden="true"></div>
+          <div class="send-body">
+            <h3 id="send-title">Para cotizar más rápido, envía:</h3>
+            <ul>
+              <li><span class="tag">01</span>Marca, modelo y año del vehículo.</li>
+              <li><span class="tag">02</span>Fotos de la pieza o de la zona, desde varios ángulos.</li>
+              <li><span class="tag">03</span>Medidas aproximadas, si las tienes.</li>
+              <li><span class="tag">04</span>Dónde va: exterior, interior o cerca del motor.</li>
+            </ul>
+            <a class="btn btn-yellow" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza. Mi vehículo es: [marca, modelo y año]. Necesito: [pieza]." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Escribir por WhatsApp</a>
+            <p class="send-note">WhatsApp 930 223 027</p>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- Materiales -->
-    <section class="section" id="materiales" aria-labelledby="materiales-titulo">
-      <div class="section-head">
-        <p class="label">05 / Materiales</p>
-        <h2 id="materiales-titulo">El material, según el uso</h2>
-        <p class="section-sub">No todas las piezas sufren lo mismo. Elegimos el material por calor, sol, impacto y esfuerzo.</p>
+    <section class="section on-bay" id="materiales" aria-labelledby="materiales-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="tag">05 · Materiales</p>
+          <h2 id="materiales-title">El material, según lo que tiene que aguantar.</h2>
+          <p>Si no sabes cuál conviene, lo elegimos contigo según dónde va la pieza y cuánto esfuerzo recibe.</p>
+        </div>
+        <ul class="materials">
+          <li class="mat" data-reveal><p class="tag">Exterior</p><p class="mat-name">ASA</p><p>Resiste el sol y la intemperie sin perder color ni forma.</p><p class="mat-use"><span class="tag">Rejillas</span><span class="tag">Tapas</span><span class="tag">Accesorios exteriores</span></p></li>
+          <li class="mat" data-reveal><p class="tag">Rígido</p><p class="mat-name">PETG-CF</p><p>Con fibra de carbono: rígido, estable y de acabado mate.</p><p class="mat-use"><span class="tag">Soportes</span><span class="tag">Carcasas</span><span class="tag">Piezas funcionales</span></p></li>
+          <li class="mat" data-reveal><p class="tag">Alto desempeño</p><p class="mat-name">PA-CF</p><p>Nylon con fibra de carbono: fuerte y ligero.</p><p class="mat-use"><span class="tag">Estructurales</span><span class="tag">Piezas con esfuerzo</span></p></li>
+          <li class="mat" data-reveal><p class="tag">Impacto</p><p class="mat-name">ABS</p><p>Tenaz y resistente a los golpes. Acepta lijado y pintura.</p><p class="mat-use"><span class="tag">Interiores</span><span class="tag">Piezas para pintar</span></p></li>
+          <li class="mat" data-reveal><p class="tag">Uso diario</p><p class="mat-name">PETG</p><p>Resistente, versátil y tolera la humedad.</p><p class="mat-use"><span class="tag">Ductos</span><span class="tag">Soportes</span><span class="tag">Carcasas</span></p></li>
+          <li class="mat" data-reveal><p class="tag">Prototipos</p><p class="mat-name">PLA</p><p>Rápido y preciso para validar forma y calce antes de la pieza final.</p><p class="mat-use"><span class="tag">Pruebas de forma</span><span class="tag">Calce</span></p></li>
+        </ul>
       </div>
-      <div class="materials" role="table" aria-label="Materiales de impresión">
-        <div class="mat mat-head" role="row">
-          <span role="columnheader">Material</span>
-          <span role="columnheader">Características</span>
-          <span role="columnheader">Ideal para</span>
+    </section>
+
+    <section class="section wrap" id="preguntas" aria-labelledby="preguntas-title">
+      <div class="faq-grid">
+        <div class="section-head">
+          <p class="tag">06 · Preguntas</p>
+          <h2 id="preguntas-title">Antes de escribirnos.</h2>
+          <p>Si tu duda no está aquí, pregúntanos directamente por WhatsApp.</p>
         </div>
-        <div class="mat" role="row">
-          <span role="cell" class="mat-name">ASA</span>
-          <span role="cell">Resiste sol e intemperie</span>
-          <span role="cell">Rejillas, tapas y accesorios exteriores</span>
-        </div>
-        <div class="mat" role="row">
-          <span role="cell" class="mat-name">PETG-CF</span>
-          <span role="cell">Rígido, estable, acabado mate</span>
-          <span role="cell">Soportes, carcasas y piezas funcionales</span>
-        </div>
-        <div class="mat" role="row">
-          <span role="cell" class="mat-name">PA-CF</span>
-          <span role="cell">Fuerte, ligero, alto desempeño</span>
-          <span role="cell">Piezas estructurales y sometidas a esfuerzo</span>
-        </div>
-        <div class="mat" role="row">
-          <span role="cell" class="mat-name">ABS</span>
-          <span role="cell">Tenaz, resiste impactos</span>
-          <span role="cell">Interiores y piezas con acabado posterior</span>
-        </div>
-        <div class="mat" role="row">
-          <span role="cell" class="mat-name">PETG</span>
-          <span role="cell">Resistente, versátil, tolera humedad</span>
-          <span role="cell">Ductos, soportes y piezas de uso diario</span>
-        </div>
-        <div class="mat" role="row">
-          <span role="cell" class="mat-name">PLA</span>
-          <span role="cell">Rápido y preciso</span>
-          <span role="cell">Prototipos para validar forma y calce</span>
+        <div class="faq">
+          <details><summary>¿Necesito tener la pieza original?</summary><p>No. Con fotos y medidas podemos empezar. Si tienes la original, aunque esté rota, nos sirve como referencia o para escanearla.</p></details>
+          <details><summary>¿Trabajan con cualquier auto o moto?</summary><p>Hemos hecho piezas para autos, camionetas, motos, scooters y bicicletas de muchas marcas. Si la zona se puede medir o escanear, podemos evaluarla.</p></details>
+          <details><summary>¿Qué pasa si la pieza no calza?</summary><p>Por eso probamos antes. Validamos forma y calce sobre el vehículo, o con un prototipo, y corregimos el modelo antes de fabricar la pieza final.</p></details>
+          <details><summary>¿Pueden hacer varias unidades?</summary><p>Sí. Una vez validada la pieza, fabricamos las unidades que necesites con el mismo modelo.</p></details>
+          <details><summary>¿Cuánto cuesta y cuánto demora?</summary><p>Depende del tamaño, del material y de la complejidad del diseño. Escríbenos con fotos y te damos un precio y un plazo concretos para tu pieza.</p></details>
+          <details><summary>¿Dónde están?</summary><p>En Santiago de Surco, Lima. Coordinamos la visita, el escaneo o la entrega por WhatsApp.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- Contacto -->
-    <section class="contact" id="contacto" aria-labelledby="contacto-titulo" data-contact>
-      <p class="label">¿Qué pieza necesitas?</p>
-      <h2 id="contacto-titulo">Cuéntanos tu proyecto.</h2>
-      <p class="contact-sub">Respondemos por WhatsApp con una evaluación y una cotización.</p>
-      <div class="contact-actions">
-        <a class="btn btn-dark btn-lg" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> 930 223 027
-        </a>
-        <a class="btn btn-line btn-lg" href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg> @3d_garage.pe
-        </a>
+    <section class="closer" id="contacto" aria-labelledby="closer-title" data-contact>
+      <div class="hazard" aria-hidden="true"></div>
+      <div class="wrap closer-inner">
+        <div>
+          <p class="tag">¿Qué pieza te falta?</p>
+          <h2 id="closer-title">Mándanos una foto.</h2>
+          <p>Te respondemos por WhatsApp con lo que se puede hacer.</p>
+        </div>
+        <div class="closer-actions">
+          <a class="btn btn-ink" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp 930 223 027</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg> Instagram @3d_garage.pe</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-top">
-      <svg class="footer-iso" aria-hidden="true"><use href="#iso"/></svg>
-      <p>3D Garage<br><span>Piezas a medida para vehículos. Lima, Perú.</span></p>
-      <nav aria-label="Enlaces del pie">
-        <a href="https://wa.me/51930223027" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener">Instagram</a>
-      </nav>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <svg viewBox="0 0 945 645" role="img" aria-label="3D Garage"><use href="#logo"/></svg>
+          <p>Impresión 3D y piezas a medida para autos y motos. Lima, Perú.</p>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener">WhatsApp 930 223 027</a></li>
+            <li><a href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener">Instagram @3d_garage.pe</a></li>
+            <li>Santiago de Surco, Lima</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Secciones</h3>
+          <ul>
+            <li><a href="#trabajos">Trabajos</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#cotizar">Cómo cotizar</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-host">
+        <p>© 2026 3D Garage</p>
+        <p>Trabajamos desde el taller de <a href="https://unyco.pe/" target="_blank" rel="noopener">Un&amp;Co.</a>, en Santiago de Surco.</p>
+      </div>
     </div>
-    <p class="footer-host">Trabajamos desde el taller de <a href="https://unyco.pe/" target="_blank" rel="noopener">Un&amp;Co.</a>, en Santiago de Surco.</p>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener" data-wa-float>
-    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp
-  </a>
+  <a class="wa-float" href="https://wa.me/51930223027" data-wa="Hola, quiero cotizar una pieza para mi vehículo." target="_blank" rel="noopener" data-wa-float><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
 
   <dialog class="viewer" aria-labelledby="viewer-title" data-viewer>
     <div class="viewer-inner">
-      <div class="viewer-media">
-        <img src="" alt="" data-viewer-img>
-        <button class="viewer-nav viewer-prev" type="button" aria-label="Foto anterior" data-viewer-prev>&#8592;</button>
-        <button class="viewer-nav viewer-next" type="button" aria-label="Foto siguiente" data-viewer-next>&#8594;</button>
-        <p class="viewer-count" data-viewer-count></p>
+      <div class="viewer-stage" data-viewer-stage>
+        <button class="viewer-nav viewer-prev" type="button" aria-label="Anterior" data-viewer-prev><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="viewer-nav viewer-next" type="button" aria-label="Siguiente" data-viewer-next><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="viewer-thumbs" data-viewer-dots></div>
       </div>
       <div class="viewer-info">
-        <p class="label" data-viewer-meta></p>
+        <p class="tag" data-viewer-meta></p>
         <h2 id="viewer-title" data-viewer-title></h2>
-        <p data-viewer-text></p>
-        <a class="btn btn-accent" href="https://wa.me/51930223027" target="_blank" rel="noopener" data-viewer-cta>
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Quiero algo similar
-        </a>
+        <p class="viewer-text" data-viewer-text></p>
+        <dl class="spec tag" data-viewer-spec></dl>
+        <div class="viewer-cta">
+          <a class="btn btn-yellow" href="https://wa.me/51930223027" target="_blank" rel="noopener" data-viewer-cta><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Quiero algo similar</a>
+          <p>Te escribimos por WhatsApp con este trabajo como referencia.</p>
+        </div>
       </div>
       <button class="viewer-close" type="button" aria-label="Cerrar" data-viewer-close>&#215;</button>
     </div>

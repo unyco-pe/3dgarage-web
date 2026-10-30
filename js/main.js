@@ -1,14 +1,13 @@
-// 3D Garage: interacciones de la demo
+// 3D Garage: interacciones
 (() => {
-  const WA_BASE = "https://wa.me/51930223027";
-  const waLink = (text) => `${WA_BASE}?text=${encodeURIComponent(text)}`;
+  const WA = "https://wa.me/51930223027";
+  const waLink = (text) => `${WA}?text=${encodeURIComponent(text)}`;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Enlaces de WhatsApp con mensaje precargado
-  document.querySelectorAll("[data-wa]").forEach((a) => {
-    a.href = waLink(a.dataset.wa);
-  });
+  // WhatsApp con mensaje precargado: cada botón dice desde dónde escribe el cliente
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(a.dataset.wa); });
 
-  // Cabecera: fondo al hacer scroll
+  // Cabecera
   const header = document.querySelector("[data-header]");
   const onScroll = () => header.toggleAttribute("data-scrolled", window.scrollY > 8);
   onScroll();
@@ -24,61 +23,161 @@
     document.body.style.overflow = open ? "hidden" : "";
   };
   menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
-  nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setMenu(false);
-  });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && header.hasAttribute("data-open")) {
-      setMenu(false);
-      menuBtn.focus();
-    }
+    if (e.key === "Escape" && header.hasAttribute("data-open")) { setMenu(false); menuBtn.focus(); }
   });
-  window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => {
-    if (e.matches) setMenu(false);
-  });
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-  // Filtros del portafolio
+  // Videos: se cargan y reproducen solo cuando están a la vista
+  const loadVideo = (v) => {
+    if (v.dataset.src && !v.getAttribute("src")) { v.src = v.dataset.src; v.load(); }
+  };
+  const playVideo = (v) => {
+    if (reduceMotion || !v.offsetParent) return;
+    loadVideo(v);
+    const p = v.play();
+    if (p) p.catch(() => {});
+  };
+  const videoIo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const v = en.target;
+      if (v.closest("[data-story-media]")) return; // los maneja el recorrido del proceso
+      if (en.isIntersecting) playVideo(v); else v.pause();
+    });
+  }, { rootMargin: "120px 0px" });
+  document.querySelectorAll("main video").forEach((v) => videoIo.observe(v));
+
+  // Aparición suave
+  const revealIo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("in"); revealIo.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("[data-reveal]").forEach((el) => revealIo.observe(el));
+
+  // Proceso: la etapa que se lee cambia la toma del panel fijo (escritorio)
+  const storyMedia = document.querySelector("[data-story-media]");
+  const steps = [...document.querySelectorAll("[data-step]")];
+  if (storyMedia && steps.length) {
+    const panels = [...storyMedia.children].filter((el) => el.matches("img, video"));
+    const setStep = (i) => {
+      steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      panels.forEach((p, k) => {
+        p.classList.toggle("is-on", k === i);
+        if (p.tagName === "VIDEO") { if (k === i) playVideo(p); else p.pause(); }
+      });
+    };
+    const stepIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) setStep(Number(en.target.dataset.step)); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach((s) => stepIo.observe(s));
+    // si el panel sale de pantalla, se pausan sus videos
+    new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) panels.forEach((p) => p.tagName === "VIDEO" && p.pause());
+      else { const on = panels.find((p) => p.classList.contains("is-on")); if (on && on.tagName === "VIDEO") playVideo(on); }
+    }).observe(storyMedia);
+  }
+
+  // Portafolio: filtros y "ver todos"
   const filters = document.querySelector("[data-filters]");
   const works = [...document.querySelectorAll("[data-works] .work")];
+  const moreBtn = document.querySelector("[data-show-more]");
+  const countEl = document.querySelector("[data-works-count]");
+  let filter = "todos";
+  let showAll = false;
+  const renderWorks = () => {
+    let shown = 0;
+    works.forEach((w) => {
+      const match = filter === "todos" || w.dataset.cat === filter;
+      const visible = match && (showAll || filter !== "todos" || !w.hasAttribute("data-more"));
+      w.hidden = !visible;
+      if (visible) { shown++; w.classList.add("in"); }
+    });
+    const total = works.filter((w) => filter === "todos" || w.dataset.cat === filter).length;
+    if (moreBtn) moreBtn.parentElement.hidden = showAll || filter !== "todos";
+    if (countEl) countEl.textContent = `Mostrando ${shown} de ${total}`;
+  };
   filters.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-filter]");
     if (!btn) return;
-    const cat = btn.dataset.filter;
+    filter = btn.dataset.filter;
     filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    works.forEach((w) => {
-      w.hidden = cat !== "todos" && w.dataset.cat !== cat;
-    });
+    renderWorks();
   });
+  if (moreBtn) moreBtn.addEventListener("click", () => {
+    showAll = true;
+    renderWorks();
+    const first = works.find((w) => w.hasAttribute("data-more"));
+    if (first) first.querySelector(".work-btn").focus({ preventScroll: true });
+  });
+  renderWorks();
 
   // Visor de trabajos
   const viewer = document.querySelector("[data-viewer]");
-  const vImg = viewer.querySelector("[data-viewer-img]");
-  const vPrev = viewer.querySelector("[data-viewer-prev]");
-  const vNext = viewer.querySelector("[data-viewer-next]");
-  const vCount = viewer.querySelector("[data-viewer-count]");
-  let images = [];
-  let alts = [];
+  const stage = viewer.querySelector("[data-viewer-stage]");
+  const dots = viewer.querySelector("[data-viewer-dots]");
+  const prev = viewer.querySelector("[data-viewer-prev]");
+  const next = viewer.querySelector("[data-viewer-next]");
+  let items = [];
   let index = 0;
+  let current = null;
 
   const show = (i) => {
-    index = (i + images.length) % images.length;
-    vImg.src = `assets/media/${images[index]}`;
-    vImg.alt = alts[index] || "";
-    vCount.textContent = images.length > 1 ? `${index + 1} / ${images.length}` : "";
+    index = (i + items.length) % items.length;
+    if (current) { if (current.tagName === "VIDEO") current.pause(); current.remove(); }
+    const it = items[index];
+    let el;
+    if (it.video) {
+      el = document.createElement("video");
+      el.src = `assets/media/${it.name}.mp4`;
+      el.poster = `assets/media/${it.name}-poster.webp`;
+      el.muted = true; el.loop = true; el.playsInline = true; el.controls = true;
+      el.setAttribute("playsinline", "");
+      el.setAttribute("aria-label", it.alt);
+      el.play().catch(() => {});
+    } else {
+      el = document.createElement("img");
+      el.src = `assets/media/${it.name}.webp`;
+      el.alt = it.alt;
+      el.decoding = "async";
+    }
+    stage.prepend(el);
+    current = el;
+    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === index)));
   };
 
   const open = (btn) => {
-    images = btn.dataset.images.split("|");
-    alts = (btn.dataset.alts || "").split("|");
+    const names = btn.dataset.media.split("|");
+    const alts = btn.dataset.alts.split("|");
+    items = names.map((n, k) => ({ video: n.startsWith("v:"), name: n.replace(/^v:/, ""), alt: alts[k] || "" }));
     const title = btn.querySelector(".work-title").textContent;
-    viewer.querySelector("[data-viewer-meta]").textContent = btn.querySelector(".work-meta").textContent;
+    viewer.querySelector("[data-viewer-meta]").textContent = btn.querySelector(".work-info .tag").textContent;
     viewer.querySelector("[data-viewer-title]").textContent = title;
     viewer.querySelector("[data-viewer-text]").textContent = btn.querySelector(".work-text").textContent;
+    const spec = viewer.querySelector("[data-viewer-spec]");
+    spec.innerHTML = "";
+    btn.dataset.spec.split("|").forEach((pair) => {
+      const [k, v] = pair.split("=");
+      const row = document.createElement("div");
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      row.append(dt, dd);
+      spec.append(row);
+    });
     viewer.querySelector("[data-viewer-cta]").href =
       waLink(`Hola, vi el trabajo "${title}" en su web y quiero algo similar para mi vehículo.`);
-    vPrev.hidden = vNext.hidden = images.length < 2;
+    dots.innerHTML = "";
+    items.forEach((it, k) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.setAttribute("aria-label", `${it.video ? "Video" : "Foto"} ${k + 1} de ${items.length}`);
+      d.addEventListener("click", () => show(k));
+      dots.append(d);
+    });
+    prev.hidden = next.hidden = dots.hidden = items.length < 2;
     show(0);
-    viewer.showModal();
+    if (!viewer.open) viewer.showModal();
     document.body.style.overflow = "hidden";
   };
 
@@ -86,47 +185,58 @@
     const btn = e.target.closest(".work-btn");
     if (btn) open(btn);
   });
-  vPrev.addEventListener("click", () => show(index - 1));
-  vNext.addEventListener("click", () => show(index + 1));
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
   viewer.querySelector("[data-viewer-close]").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", (e) => {
-    if (e.target === viewer) viewer.close();
-  });
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener("close", () => {
+    if (current) { if (current.tagName === "VIDEO") current.pause(); current.remove(); current = null; }
     document.body.style.overflow = "";
+    if (location.hash.startsWith("#trabajo-")) history.replaceState(null, "", location.pathname + location.search);
   });
   viewer.addEventListener("keydown", (e) => {
-    if (images.length < 2) return;
+    if (items.length < 2) return;
     if (e.key === "ArrowLeft") show(index - 1);
     if (e.key === "ArrowRight") show(index + 1);
   });
-
-  // Deslizar fotos en el visor (celular)
   let touchX = null;
-  vImg.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  vImg.addEventListener("touchend", (e) => {
-    if (touchX === null || images.length < 2) return;
+  stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (touchX === null || items.length < 2) return;
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
     touchX = null;
   });
 
-  // Botón flotante de WhatsApp: aparece después del inicio y se oculta en contacto
+  // Enlaces directos a un trabajo (#trabajo-evo): abren el visor
+  const openFromHash = (hash) => {
+    const card = hash && hash.startsWith("#trabajo-") && document.querySelector(hash);
+    if (!card) return false;
+    if (card.hidden) { filter = "todos"; showAll = true; filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === "todos"))); renderWorks(); }
+    open(card.querySelector(".work-btn"));
+    return true;
+  };
+  document.querySelectorAll("[data-open-work]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (openFromHash(a.getAttribute("href"))) e.preventDefault();
+    });
+  });
+  openFromHash(location.hash);
+
+  // WhatsApp flotante en celular: aparece después del inicio y se esconde en el cierre
   const waFloat = document.querySelector("[data-wa-float]");
   const hero = document.querySelector(".hero");
-  const contact = document.querySelector("[data-contact]");
+  const closer = document.querySelector("[data-contact]");
   const footer = document.querySelector(".footer");
   const seen = new Map();
-  const io = new IntersectionObserver((entries) => {
+  const floatIo = new IntersectionObserver((entries) => {
     entries.forEach((en) => seen.set(en.target, en.isIntersecting));
-    const hide = seen.get(hero) || seen.get(contact) || seen.get(footer);
-    waFloat.toggleAttribute("data-visible", !hide);
+    waFloat.toggleAttribute("data-visible", !(seen.get(hero) || seen.get(closer) || seen.get(footer)));
   });
-  [hero, contact, footer].forEach((el) => io.observe(el));
+  [hero, closer, footer].forEach((el) => floatIo.observe(el));
 
-  // Marcar en el menú la sección visible
+  // Menú: marca la sección que se está viendo
   const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
   const navIo = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -136,5 +246,5 @@
       });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  sections.forEach((s) => s && navIo.observe(s));
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) navIo.observe(s); });
 })();
