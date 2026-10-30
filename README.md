@@ -28,7 +28,7 @@ Luego abre `http://localhost:8043/`.
 Copia un `<li class="work">` en `trabajos.html` (y en `index.html` si quieres que salga en el inicio) y cambia:
 
 - `id="trabajo-..."`: nombre corto sin tildes. Sirve como enlace directo (`#trabajo-evo` abre el visor).
-- `data-cat`: `autos`, `motos` u `otros`.
+- `data-cat`: `carros`, `motos` u `otros`.
 - `data-media`: archivos de `assets/media/` sin extensión, separados por `|`. Un video va con `v:` delante (`v:v-evo-tablero`).
 - `data-alts`: textos alternativos en el mismo orden.
 - `data-spec`: filas de la ficha técnica, `Clave=Valor` separadas por `|`.
@@ -46,10 +46,10 @@ Cada botón abre WhatsApp con una primera línea distinta, así se sabe qué par
 
 | Primera línea del mensaje | Botón |
 |---|---|
-| Hola, quiero cotizar una pieza para mi vehículo. | Cabecera, inicio, menú, flotante, cierre y pie |
-| Hola, vi su proceso y quiero cotizar una pieza para mi vehículo. | Sección Proceso |
-| Hola, vi el trabajo "..." en su web y quiero algo similar para mi vehículo. | Visor de cada trabajo |
-| Hola, quiero cotizar una pieza. Mi vehículo es: [marca, modelo y año]. Necesito: [pieza]. | Cómo cotizar |
+| Hola, quiero cotizar una pieza. | Cabecera, menú, inicio, cierre, pie y flotante |
+| Hola, vi sus trabajos y quiero cotizar una pieza. | Página Trabajos (cierre y flotante) |
+| Hola, vi el trabajo "..." en su web y quiero algo así. | Visor de cada trabajo |
+| Hola, quiero cotizar una pieza. Mi carro o moto es: [marca, modelo y año]. Necesito: [pieza]. | Página Cotizar |
 
 ## Estado
 
