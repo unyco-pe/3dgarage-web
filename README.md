@@ -14,7 +14,7 @@ Luego abre `http://localhost:8043/`.
 
 ## Estructura
 
-- `index.html`: la página (una sola, por secciones).
+- `index.html` (inicio), `trabajos.html`, `como-trabajamos.html` y `cotizar.html`. Cabecera, pie e íconos se repiten en las 4: si cambias uno, cámbialo en todas.
 - `css/site.css`: estilos. Colores, tipografía y medidas en las variables de `:root`.
 - `js/main.js`: menú, filtros, visor de trabajos, recorrido del proceso, videos y botones de WhatsApp.
 - `js/scan.js`: el escaneo del inicio (nube de puntos y línea láser sobre la foto).
@@ -25,7 +25,7 @@ Luego abre `http://localhost:8043/`.
 
 ## Agregar un trabajo al portafolio
 
-Copia un `<li class="work">` en `index.html` y cambia:
+Copia un `<li class="work">` en `trabajos.html` (y en `index.html` si quieres que salga en el inicio) y cambia:
 
 - `id="trabajo-..."`: nombre corto sin tildes. Sirve como enlace directo (`#trabajo-evo` abre el visor).
 - `data-cat`: `autos`, `motos` u `otros`.
@@ -33,8 +33,6 @@ Copia un `<li class="work">` en `index.html` y cambia:
 - `data-alts`: textos alternativos en el mismo orden.
 - `data-spec`: filas de la ficha técnica, `Clave=Valor` separadas por `|`.
 - Meta, título y texto de la tarjeta. El visor y el mensaje de WhatsApp se arman solos con eso.
-
-Para una tarjeta ancha con dos fotos (díptico), usa `class="work is-wide"` y pon las dos imágenes dentro de `work-media is-duo`.
 
 ## Fotos y videos
 
