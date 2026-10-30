@@ -1,10 +1,10 @@
-// 3D Garage: interacciones
+// 3D Garage: interacciones (sirve para todas las páginas)
 (() => {
   const WA = "https://wa.me/51930223027";
   const waLink = (text) => `${WA}?text=${encodeURIComponent(text)}`;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // WhatsApp con mensaje precargado: cada botón dice desde dónde escribe el cliente
+  // WhatsApp con mensaje precargado: la primera línea dice desde qué página escribe el cliente
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(a.dataset.wa); });
 
   // Cabecera
@@ -29,38 +29,26 @@
   });
   window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-  // Videos: se cargan y reproducen solo cuando están a la vista
-  const loadVideo = (v) => {
-    if (v.dataset.src && !v.getAttribute("src")) { v.src = v.dataset.src; v.load(); }
-  };
+  // Videos: se cargan y se reproducen solo cuando están a la vista
   const playVideo = (v) => {
     if (reduceMotion || !v.offsetParent) return;
-    loadVideo(v);
+    if (v.dataset.src && !v.getAttribute("src")) { v.src = v.dataset.src; v.load(); }
     const p = v.play();
     if (p) p.catch(() => {});
   };
   const videoIo = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      const v = en.target;
-      if (v.closest("[data-story-media]")) return; // los maneja el recorrido del proceso
-      if (en.isIntersecting) playVideo(v); else v.pause();
+      if (en.target.closest("[data-story-media]")) return; // los maneja el recorrido de pasos
+      if (en.isIntersecting) playVideo(en.target); else en.target.pause();
     });
   }, { rootMargin: "120px 0px" });
   document.querySelectorAll("main video").forEach((v) => videoIo.observe(v));
 
-  // Aparición suave
-  const revealIo = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("in"); revealIo.unobserve(en.target); }
-    });
-  }, { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("[data-reveal]").forEach((el) => revealIo.observe(el));
-
-  // Proceso: la etapa que se lee cambia la toma del panel fijo (escritorio)
+  // Cómo trabajamos: el paso que se lee cambia la foto o el video fijo (escritorio)
   const storyMedia = document.querySelector("[data-story-media]");
   const steps = [...document.querySelectorAll("[data-step]")];
   if (storyMedia && steps.length) {
-    const panels = [...storyMedia.children].filter((el) => el.matches("img, video"));
+    const panels = [...storyMedia.children];
     const setStep = (i) => {
       steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
       panels.forEach((p, k) => {
@@ -72,179 +60,132 @@
       entries.forEach((en) => { if (en.isIntersecting) setStep(Number(en.target.dataset.step)); });
     }, { rootMargin: "-45% 0px -45% 0px" });
     steps.forEach((s) => stepIo.observe(s));
-    // si el panel sale de pantalla, se pausan sus videos
     new IntersectionObserver(([en]) => {
+      const on = panels.find((p) => p.classList.contains("is-on"));
       if (!en.isIntersecting) panels.forEach((p) => p.tagName === "VIDEO" && p.pause());
-      else { const on = panels.find((p) => p.classList.contains("is-on")); if (on && on.tagName === "VIDEO") playVideo(on); }
+      else if (on && on.tagName === "VIDEO") playVideo(on);
     }).observe(storyMedia);
   }
 
-  // Portafolio: filtros y "ver todos"
+  // Trabajos: filtros
   const filters = document.querySelector("[data-filters]");
   const works = [...document.querySelectorAll("[data-works] .work")];
-  const moreBtn = document.querySelector("[data-show-more]");
-  const countEl = document.querySelector("[data-works-count]");
-  let filter = "todos";
-  let showAll = false;
-  const renderWorks = () => {
-    let shown = 0;
-    works.forEach((w) => {
-      const match = filter === "todos" || w.dataset.cat === filter;
-      const visible = match && (showAll || filter !== "todos" || !w.hasAttribute("data-more"));
-      w.hidden = !visible;
-      if (visible) { shown++; w.classList.add("in"); }
+  if (filters) {
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      const cat = btn.dataset.filter;
+      filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      works.forEach((w) => { w.hidden = cat !== "todos" && w.dataset.cat !== cat; });
     });
-    const total = works.filter((w) => filter === "todos" || w.dataset.cat === filter).length;
-    if (moreBtn) moreBtn.parentElement.hidden = showAll || filter !== "todos";
-    if (countEl) countEl.textContent = `Mostrando ${shown} de ${total}`;
-  };
-  filters.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-filter]");
-    if (!btn) return;
-    filter = btn.dataset.filter;
-    filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    renderWorks();
-  });
-  if (moreBtn) moreBtn.addEventListener("click", () => {
-    showAll = true;
-    renderWorks();
-    const first = works.find((w) => w.hasAttribute("data-more"));
-    if (first) first.querySelector(".work-btn").focus({ preventScroll: true });
-  });
-  renderWorks();
+  }
 
   // Visor de trabajos
   const viewer = document.querySelector("[data-viewer]");
-  const stage = viewer.querySelector("[data-viewer-stage]");
-  const dots = viewer.querySelector("[data-viewer-dots]");
-  const prev = viewer.querySelector("[data-viewer-prev]");
-  const next = viewer.querySelector("[data-viewer-next]");
-  let items = [];
-  let index = 0;
-  let current = null;
+  if (viewer) {
+    const stage = viewer.querySelector("[data-viewer-stage]");
+    const dots = viewer.querySelector("[data-viewer-dots]");
+    const prev = viewer.querySelector("[data-viewer-prev]");
+    const next = viewer.querySelector("[data-viewer-next]");
+    let items = [];
+    let index = 0;
+    let current = null;
 
-  const show = (i) => {
-    index = (i + items.length) % items.length;
-    if (current) { if (current.tagName === "VIDEO") current.pause(); current.remove(); }
-    const it = items[index];
-    let el;
-    if (it.video) {
-      el = document.createElement("video");
-      el.src = `assets/media/${it.name}.mp4`;
-      el.poster = `assets/media/${it.name}-poster.webp`;
-      el.muted = true; el.loop = true; el.playsInline = true; el.controls = true;
-      el.setAttribute("playsinline", "");
-      el.setAttribute("aria-label", it.alt);
-      el.play().catch(() => {});
-    } else {
-      el = document.createElement("img");
-      el.src = `assets/media/${it.name}.webp`;
-      el.alt = it.alt;
-      el.decoding = "async";
-    }
-    stage.prepend(el);
-    current = el;
-    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === index)));
-  };
+    const show = (i) => {
+      index = (i + items.length) % items.length;
+      if (current) { if (current.tagName === "VIDEO") current.pause(); current.remove(); }
+      const it = items[index];
+      let el;
+      if (it.video) {
+        el = document.createElement("video");
+        el.src = `assets/media/${it.name}.mp4`;
+        el.poster = `assets/media/${it.name}-poster.webp`;
+        el.muted = true; el.loop = true; el.playsInline = true; el.controls = true;
+        el.setAttribute("playsinline", "");
+        el.setAttribute("aria-label", it.alt);
+        el.play().catch(() => {});
+      } else {
+        el = document.createElement("img");
+        el.src = `assets/media/${it.name}.webp`;
+        el.alt = it.alt;
+        el.decoding = "async";
+      }
+      stage.prepend(el);
+      current = el;
+      [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === index)));
+    };
 
-  const open = (btn) => {
-    const names = btn.dataset.media.split("|");
-    const alts = btn.dataset.alts.split("|");
-    items = names.map((n, k) => ({ video: n.startsWith("v:"), name: n.replace(/^v:/, ""), alt: alts[k] || "" }));
-    const title = btn.querySelector(".work-title").textContent;
-    viewer.querySelector("[data-viewer-meta]").textContent = btn.querySelector(".work-info .tag").textContent;
-    viewer.querySelector("[data-viewer-title]").textContent = title;
-    viewer.querySelector("[data-viewer-text]").textContent = btn.querySelector(".work-text").textContent;
-    const spec = viewer.querySelector("[data-viewer-spec]");
-    spec.innerHTML = "";
-    btn.dataset.spec.split("|").forEach((pair) => {
-      const [k, v] = pair.split("=");
-      const row = document.createElement("div");
-      const dt = document.createElement("dt"); dt.textContent = k;
-      const dd = document.createElement("dd"); dd.textContent = v;
-      row.append(dt, dd);
-      spec.append(row);
+    const open = (btn) => {
+      const alts = btn.dataset.alts.split("|");
+      items = btn.dataset.media.split("|").map((n, k) => ({ video: n.startsWith("v:"), name: n.replace(/^v:/, ""), alt: alts[k] || "" }));
+      const title = btn.querySelector(".work-title").textContent;
+      viewer.querySelector("[data-viewer-meta]").textContent = btn.querySelector(".work-kind").textContent;
+      viewer.querySelector("[data-viewer-title]").textContent = title;
+      viewer.querySelector("[data-viewer-text]").textContent = btn.querySelector(".work-text").textContent;
+      const spec = viewer.querySelector("[data-viewer-spec]");
+      spec.innerHTML = "";
+      btn.dataset.spec.split("|").forEach((pair) => {
+        const [k, v] = pair.split("=");
+        const row = document.createElement("div");
+        const dt = document.createElement("dt"); dt.textContent = k;
+        const dd = document.createElement("dd"); dd.textContent = v;
+        row.append(dt, dd);
+        spec.append(row);
+      });
+      viewer.querySelector("[data-viewer-cta]").href = waLink(`Hola, vi el trabajo "${title}" en su web y quiero algo así.`);
+      dots.innerHTML = "";
+      items.forEach((it, k) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("aria-label", `${it.video ? "Video" : "Foto"} ${k + 1} de ${items.length}`);
+        d.addEventListener("click", () => show(k));
+        dots.append(d);
+      });
+      prev.hidden = next.hidden = dots.hidden = items.length < 2;
+      show(0);
+      if (!viewer.open) viewer.showModal();
+      document.body.style.overflow = "hidden";
+    };
+
+    document.querySelectorAll("[data-works]").forEach((list) => list.addEventListener("click", (e) => {
+      const btn = e.target.closest(".work-btn");
+      if (btn) open(btn);
+    }));
+    prev.addEventListener("click", () => show(index - 1));
+    next.addEventListener("click", () => show(index + 1));
+    viewer.querySelector("[data-viewer-close]").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener("close", () => {
+      if (current) { if (current.tagName === "VIDEO") current.pause(); current.remove(); current = null; }
+      document.body.style.overflow = "";
+      if (location.hash.startsWith("#trabajo-")) history.replaceState(null, "", location.pathname + location.search);
     });
-    viewer.querySelector("[data-viewer-cta]").href =
-      waLink(`Hola, vi el trabajo "${title}" en su web y quiero algo similar para mi vehículo.`);
-    dots.innerHTML = "";
-    items.forEach((it, k) => {
-      const d = document.createElement("button");
-      d.type = "button";
-      d.setAttribute("aria-label", `${it.video ? "Video" : "Foto"} ${k + 1} de ${items.length}`);
-      d.addEventListener("click", () => show(k));
-      dots.append(d);
+    viewer.addEventListener("keydown", (e) => {
+      if (items.length < 2) return;
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
     });
-    prev.hidden = next.hidden = dots.hidden = items.length < 2;
-    show(0);
-    if (!viewer.open) viewer.showModal();
-    document.body.style.overflow = "hidden";
-  };
-
-  document.querySelector("[data-works]").addEventListener("click", (e) => {
-    const btn = e.target.closest(".work-btn");
-    if (btn) open(btn);
-  });
-  prev.addEventListener("click", () => show(index - 1));
-  next.addEventListener("click", () => show(index + 1));
-  viewer.querySelector("[data-viewer-close]").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
-  viewer.addEventListener("close", () => {
-    if (current) { if (current.tagName === "VIDEO") current.pause(); current.remove(); current = null; }
-    document.body.style.overflow = "";
-    if (location.hash.startsWith("#trabajo-")) history.replaceState(null, "", location.pathname + location.search);
-  });
-  viewer.addEventListener("keydown", (e) => {
-    if (items.length < 2) return;
-    if (e.key === "ArrowLeft") show(index - 1);
-    if (e.key === "ArrowRight") show(index + 1);
-  });
-  let touchX = null;
-  stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", (e) => {
-    if (touchX === null || items.length < 2) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
-    touchX = null;
-  });
-
-  // Enlaces directos a un trabajo (#trabajo-evo): abren el visor
-  const openFromHash = (hash) => {
-    const card = hash && hash.startsWith("#trabajo-") && document.querySelector(hash);
-    if (!card) return false;
-    if (card.hidden) { filter = "todos"; showAll = true; filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === "todos"))); renderWorks(); }
-    open(card.querySelector(".work-btn"));
-    return true;
-  };
-  document.querySelectorAll("[data-open-work]").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      if (openFromHash(a.getAttribute("href"))) e.preventDefault();
+    let touchX = null;
+    stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (touchX === null || items.length < 2) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      touchX = null;
     });
-  });
-  openFromHash(location.hash);
 
-  // WhatsApp flotante en celular: aparece después del inicio y se esconde en el cierre
+    // Enlace directo a un trabajo (trabajos.html#trabajo-evo): abre el visor
+    const card = location.hash.startsWith("#trabajo-") && document.querySelector(location.hash);
+    if (card) open(card.querySelector(".work-btn"));
+  }
+
+  // WhatsApp flotante en celular: aparece al bajar y se esconde en el cierre y el pie
   const waFloat = document.querySelector("[data-wa-float]");
-  const hero = document.querySelector(".hero");
-  const closer = document.querySelector("[data-contact]");
-  const footer = document.querySelector(".footer");
+  const watch = [document.querySelector(".hero, .page-hero"), document.querySelector(".closer"), document.querySelector("[data-footer]")].filter(Boolean);
   const seen = new Map();
   const floatIo = new IntersectionObserver((entries) => {
     entries.forEach((en) => seen.set(en.target, en.isIntersecting));
-    waFloat.toggleAttribute("data-visible", !(seen.get(hero) || seen.get(closer) || seen.get(footer)));
+    waFloat.toggleAttribute("data-visible", !watch.some((el) => seen.get(el)));
   });
-  [hero, closer, footer].forEach((el) => floatIo.observe(el));
-
-  // Menú: marca la sección que se está viendo
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const navIo = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      links.forEach((a) => {
-        if (a.getAttribute("href") === `#${en.target.id}`) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      });
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) navIo.observe(s); });
+  watch.forEach((el) => floatIo.observe(el));
 })();
