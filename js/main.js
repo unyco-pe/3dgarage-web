@@ -119,7 +119,7 @@
       const alts = btn.dataset.alts.split("|");
       items = btn.dataset.media.split("|").map((n, k) => ({ video: n.startsWith("v:"), name: n.replace(/^v:/, ""), alt: alts[k] || "" }));
       const title = btn.querySelector(".work-title").textContent;
-      viewer.querySelector("[data-viewer-meta]").textContent = btn.querySelector(".work-kind").textContent;
+      viewer.querySelector("[data-viewer-meta]").textContent = btn.querySelector(".work-kind").textContent.trim();
       viewer.querySelector("[data-viewer-title]").textContent = title;
       viewer.querySelector("[data-viewer-text]").textContent = btn.querySelector(".work-text").textContent;
       const spec = viewer.querySelector("[data-viewer-spec]");
@@ -132,7 +132,7 @@
         row.append(dt, dd);
         spec.append(row);
       });
-      viewer.querySelector("[data-viewer-cta]").href = waLink(`Hola, vi el trabajo "${title}" en su web y quiero algo así.`);
+      viewer.querySelector("[data-viewer-cta]").href = waLink(`Hola, vi el trabajo "${title}" en su web y quiero cotizar algo parecido.`);
       dots.innerHTML = "";
       items.forEach((it, k) => {
         const d = document.createElement("button");

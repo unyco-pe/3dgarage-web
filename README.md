@@ -1,6 +1,6 @@
 # 3dgarage.unyco.pe
 
-Web de 3D Garage (piezas a medida para autos y motos, Lima). HTML, CSS y JS vanilla, sin dependencias. Se publica con GitHub Pages (repo `unyco-pe/3dgarage-web`, rama `main`) y el DNS está en Cloudflare, igual que unyco.pe.
+Web de 3D Garage (repuestos y accesorios impresos en 3D para carros y motos, Lima). HTML, CSS y JS vanilla, sin dependencias. Se publica con GitHub Pages (repo `unyco-pe/3dgarage-web`, rama `main`) y el DNS está en Cloudflare, igual que unyco.pe.
 
 ## Revisar localmente
 
@@ -17,10 +17,10 @@ Luego abre `http://localhost:8043/`.
 - `index.html` (inicio), `trabajos.html`, `como-trabajamos.html` y `cotizar.html`. Cabecera, pie e íconos se repiten en las 4: si cambias uno, cámbialo en todas.
 - `css/site.css`: estilos. Colores, tipografía y medidas en las variables de `:root`.
 - `js/main.js`: menú, filtros, visor de trabajos, recorrido del proceso, videos y botones de WhatsApp.
-- `js/scan.js`: el escaneo del inicio (nube de puntos y línea láser sobre la foto).
 - `assets/media/`: fotos en WebP (cada una en 1600 px y en 800 px, con sufijo `-800`) y videos MP4 con su portada (`-poster.webp`).
 - `assets/fonts/`: Archivo y JetBrains Mono (variables, licencia OFL).
 - `assets/brand/`: logos y favicon.
+- Íconos: Tabler Icons (MIT) y logos de marcas de Simple Icons (CC0), metidos como `<symbol>` en el sprite de cada página (`t-*` y `b-*`).
 - `CNAME`: dominio para GitHub Pages.
 
 ## Agregar un trabajo al portafolio
@@ -46,10 +46,14 @@ Cada botón abre WhatsApp con una primera línea distinta, así se sabe qué par
 
 | Primera línea del mensaje | Botón |
 |---|---|
-| Hola, quiero cotizar una pieza. | Cabecera, menú, inicio, cierre, pie y flotante |
-| Hola, vi sus trabajos y quiero cotizar una pieza. | Página Trabajos (cierre y flotante) |
-| Hola, vi el trabajo "..." en su web y quiero algo así. | Visor de cada trabajo |
-| Hola, quiero cotizar una pieza. Mi carro o moto es: [marca, modelo y año]. Necesito: [pieza]. | Página Cotizar |
+| Hola, quiero hacer una cotización. | Cabecera, menú, inicio, cierre, pie y flotante |
+| Hola, vi sus trabajos en la web y quiero hacer una cotización. | Página Trabajos (cierre y flotante) |
+| Hola, vi el trabajo "..." en su web y quiero cotizar algo parecido. | Visor de cada trabajo |
+| Hola, quiero hacer una cotización. Mi vehículo es: [marca, modelo y año]. Necesito: [qué necesitas]. | Página Cotizar |
+
+## Textos
+
+Lenguaje literal y corto. No usar la palabra "pieza" ni frases que se presten a doble sentido ("te la hacemos", "calza", "encaja", "mándanos una foto"). Usar nombres concretos: repuesto, accesorio, alerón, soporte, consola.
 
 ## Estado
 
