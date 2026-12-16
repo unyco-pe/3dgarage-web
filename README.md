@@ -1,6 +1,6 @@
 # 3dgarage.unyco.pe
 
-Web de 3D Garage (repuestos y accesorios impresos en 3D para carros y motos, Lima). HTML, CSS y JS vanilla, sin dependencias. Se publica con GitHub Pages (repo `unyco-pe/3dgarage-web`, rama `main`) y el DNS está en Cloudflare, igual que unyco.pe.
+Web de 3D Garage (repuestos, accesorios, series y escaneo 3D para vehículos, maquinaria y equipos, Lima). HTML, CSS y JS vanilla, sin dependencias. Se publica con GitHub Pages (repo `unyco-pe/3dgarage-web`, rama `main`) y el DNS está en Cloudflare, igual que unyco.pe.
 
 ## Revisar localmente
 
@@ -35,7 +35,7 @@ Cada punto tiene dos partes en `index.html`: el botón dentro de `<model-viewer>
 Copia un `<li class="work">` en `trabajos.html` (y en `index.html` si quieres que salga en el inicio) y cambia:
 
 - `id="trabajo-..."`: nombre corto sin tildes. Sirve como enlace directo (`#trabajo-evo` abre el visor).
-- `data-cat`: `carros`, `motos` u `otros`.
+- `data-cat`: `carros`, `motos`, `otros` (bicis y scooters) o `equipos` (maquinaria y equipos). Al sumar un trabajo, actualiza los números de los filtros en `trabajos.html`.
 - `data-media`: archivos de `assets/media/` sin extensión, separados por `|`. Un video va con `v:` delante (`v:v-evo-tablero`).
 - `data-alts`: textos alternativos en el mismo orden.
 - `data-spec`: filas de la ficha técnica, `Clave=Valor` separadas por `|`.
@@ -56,7 +56,7 @@ Cada botón abre WhatsApp con una primera línea distinta, así se sabe qué par
 | Hola, quiero hacer una cotización. | Cabecera, menú, inicio, cierre, pie y flotante |
 | Hola, vi sus trabajos en la web y quiero hacer una cotización. | Página Trabajos (cierre y flotante) |
 | Hola, vi el trabajo "..." en su web y quiero cotizar algo parecido. | Visor de cada trabajo |
-| Hola, quiero hacer una cotización. Mi vehículo es: [marca, modelo y año]. Necesito: [qué necesitas]. | Página Cotizar |
+| Hola, quiero hacer una cotización. Es para: [vehículo, máquina o equipo]. Necesito: [qué necesitas]. | Página Cotizar |
 
 ## Textos
 

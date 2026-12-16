@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Trabajos | 3D Garage</title>
-  <meta name="description" content="Trabajos de impresión 3D para carros y motos: body kits, consolas, soportes, carenados y repuestos.">
+  <meta name="description" content="Trabajos de impresión 3D para carros, motos, maquinaria y equipos: body kits, consolas, repuestos, series y escaneo 3D.">
   <!-- Demo: quitar noindex en la fase 4 (lanzamiento) -->
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#121211">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trabajos | 3D Garage">
-  <meta property="og:description" content="Trabajos de impresión 3D para carros y motos: body kits, consolas, soportes, carenados y repuestos.">
+  <meta property="og:description" content="Trabajos de impresión 3D para carros, motos, maquinaria y equipos: body kits, consolas, repuestos, series y escaneo 3D.">
   <meta property="og:image" content="https://3dgarage.unyco.pe/assets/media/og-3dgarage.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261215e">
+  <link rel="stylesheet" href="css/site.css?v=20261215f">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="js/main.js?v=20261215e" defer></script>
+  <script src="js/main.js?v=20261215f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -115,10 +115,11 @@
 
     <section class="section-tight wrap" aria-label="Lista de trabajos">
       <div class="filters" role="group" aria-label="Filtrar trabajos" data-filters>
-        <button type="button" aria-pressed="true" data-filter="todos">Todos <span>18</span></button>
+        <button type="button" aria-pressed="true" data-filter="todos">Todos <span>25</span></button>
         <button type="button" aria-pressed="false" data-filter="carros"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carros <span>11</span></button>
         <button type="button" aria-pressed="false" data-filter="motos"><svg class="icon" aria-hidden="true"><use href="#t-motorbike"/></svg> Motos <span>5</span></button>
         <button type="button" aria-pressed="false" data-filter="otros"><svg class="icon" aria-hidden="true"><use href="#t-bike"/></svg> Bicis y scooters <span>2</span></button>
+        <button type="button" aria-pressed="false" data-filter="equipos"><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg> Maquinaria y equipos <span>7</span></button>
       </div>
       <ul class="works" data-works>
         <li class="work" id="trabajo-evo" data-cat="carros">
@@ -265,6 +266,62 @@
             <span class="work-text">Tapa para la columna de un scooter eléctrico.</span>
           </button>
         </li>
+        <li class="work" id="trabajo-conector" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="conector-01|v:v-conector-roto|conector-02|conector-03|v:v-conector-prueba|v:v-conector-final|conector-04" data-alts="Conector de tubos original con una grieta|Video del conector original roto en la mano|Modelo del conector en el programa de diseño|Primera prueba impresa en gris|Video de la prueba impresa en PLA rojo|Video de la impresión final en PETG con fibra de carbono|Serie de conectores terminados en negro" data-spec="Trabajo=Réplica de conector de tubos|Proceso=Modelado, prueba en PLA, versión final y serie|Material=PETG con fibra de carbono">
+            <span class="work-media"><img src="assets/media/conector-01-800.webp" srcset="assets/media/conector-01-800.webp 800w, assets/media/conector-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Conector de tubos original con una grieta" loading="lazy" decoding="async"><span class="work-badges"><span class="badge">Video</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 7</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg> Equipos · Réplica</span>
+            <span class="work-title">Conector de tubos descontinuado</span>
+            <span class="work-text">El original se rompió y no había plano ni archivo. Se modeló, se probó en PLA y se fabricó la serie en PETG con fibra de carbono.</span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-inyector" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="inyector-01|inyector-02" data-alts="Inyector original frente a su modelo en la computadora|Réplica del inyector recién impresa en negro" data-spec="Trabajo=Réplica de inyector tipo venturi|Proceso=Modelado desde el original e impresión">
+            <span class="work-media"><img src="assets/media/inyector-01-800.webp" srcset="assets/media/inyector-01-800.webp 800w, assets/media/inyector-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Inyector original frente a su modelo en la computadora" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 2</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg> Equipos · Réplica</span>
+            <span class="work-title">Inyector tipo venturi</span>
+            <span class="work-text">Modelado a partir del original y fabricado completo en la impresora.</span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-conectores-tpu" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="conectores-tpu-01" data-alts="Serie de conectores ranurados en TPU" data-spec="Trabajo=Conectores ranurados|Material=TPU (flexible)|Cantidad=Serie">
+            <span class="work-media"><img src="assets/media/conectores-tpu-01-800.webp" srcset="assets/media/conectores-tpu-01-800.webp 800w, assets/media/conectores-tpu-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Serie de conectores ranurados en TPU" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 1</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-stack-2"/></svg> Equipos · En serie</span>
+            <span class="work-title">Conectores flexibles en serie</span>
+            <span class="work-text">Conectores ranurados en TPU, un material flexible como el caucho.</span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-adaptadores" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="adaptadores-01" data-alts="Adaptadores impresos en negro y en gris" data-spec="Trabajo=Adaptadores">
+            <span class="work-media"><img src="assets/media/adaptadores-01-800.webp" srcset="assets/media/adaptadores-01-800.webp 800w, assets/media/adaptadores-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Adaptadores impresos en negro y en gris" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 1</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-stack-2"/></svg> Equipos · En serie</span>
+            <span class="work-title">Adaptadores</span>
+            <span class="work-text">Dos versiones del mismo adaptador, en negro y en gris.</span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-mecanismo" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="mecanismo-01" data-alts="Mecanismo de engranajes impreso frente a su modelo en la computadora" data-spec="Trabajo=Mecanismo de engranajes">
+            <span class="work-media"><img src="assets/media/mecanismo-01-800.webp" srcset="assets/media/mecanismo-01-800.webp 800w, assets/media/mecanismo-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Mecanismo de engranajes impreso frente a su modelo en la computadora" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 1</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg> Equipos · Mecanismo</span>
+            <span class="work-title">Mecanismo de engranajes</span>
+            <span class="work-text">Engranajes impresos a partir de su modelo en la computadora.</span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-estribos" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="v:v-estribos-escaneo|estribos-01|estribos-02" data-alts="Video del escaneo 3D de una montura de caballo|Modelo del estribo en el programa de diseño|Dos estribos impresos en PETG con fibra de carbono" data-spec="Trabajo=Estribos para montura de caballo|Proceso=Escaneo 3D, modelado e impresión|Material=PETG con fibra de carbono">
+            <span class="work-media"><video data-src="assets/media/v-estribos-escaneo.mp4" poster="assets/media/v-estribos-escaneo-poster.webp" muted loop playsinline preload="none" aria-label="Video del escaneo 3D de una montura de caballo"></video><span class="work-badges"><span class="badge">Video</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 3</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-scan"/></svg> Equipos · Escaneo 3D</span>
+            <span class="work-title">Estribos para montura</span>
+            <span class="work-text">Se escaneó la montura, se diseñaron los estribos sobre el escaneo y se imprimieron en PETG con fibra de carbono.</span>
+          </button>
+        </li>
+        <li class="work" id="trabajo-escaneo" data-cat="equipos">
+          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="v:v-escaneo-repuesto" data-alts="Video del escaneo 3D de un repuesto y su modelo en la computadora" data-spec="Trabajo=Escaneo 3D">
+            <span class="work-media"><video data-src="assets/media/v-escaneo-repuesto.mp4" poster="assets/media/v-escaneo-repuesto-poster.webp" muted loop playsinline preload="none" aria-label="Video del escaneo 3D de un repuesto y su modelo en la computadora"></video><span class="work-badges"><span class="badge">Video</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 1</span></span>
+            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-scan"/></svg> Escaneo 3D</span>
+            <span class="work-title">Escaneo 3D de un repuesto</span>
+            <span class="work-text">El escáner toma la forma exacta y la pasa a la computadora. Sirve para fabricar una copia o diseñar algo a su medida.</span>
+          </button>
+        </li>
       </ul>
     </section>
 
@@ -273,7 +330,7 @@
       <div class="wrap closer-inner">
         <div>
           <h2 id="closer-title">Cotiza por WhatsApp</h2>
-          <p>Escríbenos con fotos de tu carro o moto y te damos el precio.</p>
+          <p>Escríbenos con fotos de lo que necesitas y te damos el precio.</p>
         </div>
         <div class="closer-actions">
           <a class="btn btn-dark btn-xl" href="https://wa.me/51930223027" data-wa="Hola, vi sus trabajos en la web y quiero hacer una cotización." target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> 930 223 027</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -288,7 +345,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <svg viewBox="0 0 945 645" role="img" aria-label="3D Garage"><use href="#logo"/></svg>
-          <p>Repuestos y accesorios impresos en 3D para carros y motos. Lima, Perú.</p>
+          <p>Repuestos, accesorios, series y escaneo 3D para vehículos, maquinaria y equipos. Lima, Perú.</p>
         </div>
         <div>
           <h3>Contacto</h3>
