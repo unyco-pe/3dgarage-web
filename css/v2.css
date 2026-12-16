@@ -116,3 +116,21 @@
 @media (prefers-reduced-motion: reduce) {
   .g-dot, .g-scroll i::after { animation: none; }
 }
+
+/* Pulido UX */
+.g-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(18, 18, 17, 0.92) 0%, rgba(18, 18, 17, 0.6) 38%, rgba(18, 18, 17, 0) 62%); }
+.g-step { cursor: pointer; }
+.g-step:not(.is-on):hover { opacity: 0.7; }
+.g-step:focus-visible { outline-offset: 4px; }
+.g-readout { padding: 10px 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(18, 18, 17, 0.7); font-size: 0.85rem; }
+.g-readout::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--yellow); vertical-align: middle; }
+.g-readout p { display: none; }
+.g-readout p.is-on { display: inline; }
+.g-works-foot { display: flex; align-items: center; gap: 18px; width: 100%; margin-top: clamp(16px, 3vh, 28px); font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); }
+.g-works-foot b { color: var(--yellow); font-weight: 600; }
+.g-works-bar { flex: 1; height: 2px; background: var(--line); }
+.g-works-bar i { display: block; height: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 900px) {
+  .g-hero::before { background: linear-gradient(0deg, rgba(18, 18, 17, 0.95) 0%, rgba(18, 18, 17, 0.75) 45%, rgba(18, 18, 17, 0) 75%); }
+  .g-works-foot span:last-child { display: none; }
+}

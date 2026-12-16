@@ -237,7 +237,7 @@
 
   // WhatsApp flotante en celular: aparece al bajar y se esconde en el cierre y el pie
   const waFloat = document.querySelector("[data-wa-float]");
-  const watch = [document.querySelector(".hero, .page-hero"), document.querySelector(".closer"), document.querySelector("[data-footer]")].filter(Boolean);
+  const watch = [document.querySelector(".hero, .page-hero, .g-hero"), document.querySelector("[data-process]"), document.querySelector(".closer, [data-quote]"), document.querySelector("[data-footer]")].filter(Boolean);
   const seen = new Map();
   const floatIo = new IntersectionObserver((entries) => {
     entries.forEach((en) => seen.set(en.target, en.isIntersecting));

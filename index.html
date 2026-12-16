@@ -16,14 +16,14 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=20261215f">
-  <link rel="stylesheet" href="css/v2.css?v=v2d">
+  <link rel="stylesheet" href="css/v2.css?v=v2g">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="js/main.js?v=20261215f" defer></script>
+  <script src="js/main.js?v=v2g" defer></script>
   <script src="js/vendor/gsap-3.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger-3.min.js" defer></script>
   <script src="js/vendor/lenis-1.min.js" defer></script>
   <script type="importmap">{ "imports": { "three": "./js/vendor/three-0.170.module.min.js" } }</script>
-  <script type="module" src="js/garage3d.js?v=v2d"></script>
+  <script type="module" src="js/garage3d.js?v=v2g"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -105,6 +105,7 @@
         <a href="trabajos.html">Trabajos</a>
         <a href="como-trabajamos.html">Cómo trabajamos</a>
         <a href="cotizar.html">Cotizar</a>
+        <a href="https://unyco.pe/" target="_blank" rel="noopener">Un&amp;Co. ↗</a>
         <a class="btn btn-yellow nav-wa" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
       </nav>
       <a class="btn btn-yellow btn-sm header-cta" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
@@ -192,6 +193,11 @@
           <a class="g-card" href="trabajos.html#trabajo-lambretta"><img src="assets/media/lambretta-01-800.webp" alt="Frontal impreso para una Lambretta" loading="lazy" decoding="async"><span class="g-card-kind">Moto · Repuesto</span><span class="g-card-title">Frontal para Lambretta</span></a>
           <a class="g-card g-card-end" href="trabajos.html"><span class="g-card-title">Ver los 25 trabajos</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
+        <div class="wrap g-works-foot" aria-hidden="true">
+          <span><b data-works-num>01</b> / 08</span>
+          <span class="g-works-bar"><i data-works-bar></i></span>
+          <span>Baja para recorrer</span>
+        </div>
       </div>
     </section>
 
@@ -206,7 +212,7 @@
       <img class="g-lines-preview" data-lines-preview alt="" aria-hidden="true">
     </section>
 
-    <section class="g-quote" aria-labelledby="quote-title" data-quote>
+    <section class="g-quote" id="cotizar" aria-labelledby="quote-title" data-quote>
       <div class="hazard" aria-hidden="true"></div>
       <div class="wrap g-quote-inner">
         <h2 class="g-big" id="quote-title">Cotiza en tres toques</h2>

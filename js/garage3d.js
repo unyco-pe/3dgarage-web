@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 let lenis = null;
 if (!reduce && window.Lenis) {
   lenis = new window.Lenis({ lerp: 0.11 });
+  window.__lenis = lenis; // para probar desde la consola
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -59,7 +60,7 @@ if (canvas) {
     uCut: { value: -10 }, uBand: { value: 0.05 }, uLayer: { value: 0.015 }, uGlow: { value: 1 },
   };
 
-  let points, edges, solid, laser, bounds;
+  let points, edges, solid, laser, bed, bounds;
 
   const resize = () => {
     const w = window.innerWidth, h = window.innerHeight;
@@ -123,16 +124,28 @@ if (canvas) {
 
     // Línea láser del escáner
     const lh = (bounds.max.y - bounds.min.y) * 1.3, ld = (bounds.max.z - bounds.min.z) * 1.4;
-    laser = new THREE.Mesh(new THREE.PlaneGeometry(ld, lh), new THREE.MeshBasicMaterial({ color: YELLOW, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
-    laser.rotation.y = Math.PI / 2;
+    laser = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, ld), new THREE.MeshBasicMaterial({ color: YELLOW, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
+    laser.position.y = bounds.max.y + 0.02;
     spin.add(laser);
+
+    // Cama de impresión: aparece durante la impresión, debajo de la tapa
+    const bedW = (bounds.max.x - bounds.min.x) * 1.5, bedD = (bounds.max.z - bounds.min.z) * 1.5;
+    bed = new THREE.Group();
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(bedW, bedD), new THREE.MeshBasicMaterial({ color: 0x1d1d1b, transparent: true, opacity: 0, depthWrite: false }));
+    plate.rotation.x = -Math.PI / 2;
+    const grid = new THREE.GridHelper(Math.max(bedW, bedD), 24, 0xddd06a, 0x55554f);
+    grid.material.transparent = true; grid.material.opacity = 0; grid.material.depthWrite = false;
+    bed.add(plate, grid);
+    bed.position.y = bounds.min.y - 0.005;
+    bed.userData = { plate, grid };
+    spin.add(bed);
 
     // 2. Malla del diseño
     edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 24), new THREE.LineBasicMaterial({ color: 0xeeede8, transparent: true, opacity: 0, depthWrite: false }));
     spin.add(edges);
 
     // 3. Sólido que se imprime capa por capa
-    const mat = new THREE.MeshStandardMaterial({ color: 0x3a3a35, roughness: 0.5, metalness: 0.15, side: THREE.DoubleSide });
+    const mat = new THREE.MeshStandardMaterial({ color: 0x4a4a44, roughness: 0.45, metalness: 0.15, side: THREE.DoubleSide });
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, { uCut: uniforms.uCut, uBand: uniforms.uBand, uLayer: uniforms.uLayer, uGlow: uniforms.uGlow });
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vY;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvY = position.y;");
@@ -171,7 +184,11 @@ if (canvas) {
     const sweep = p > 0.001 ? minX + (maxX - minX) * scanP : minX + (maxX - minX) * loop;
     uniforms.uSweep.value = p > 0.001 && scanP >= 1 ? 99 : sweep;
     laser.position.x = sweep;
-    laser.material.opacity = 0.07 * (1 - wireP);
+    laser.material.opacity = 0.9 * (1 - wireP);
+    const bedA = clamp01(printP * 4) * (1 - finP);
+    bed.userData.plate.material.opacity = 0.7 * bedA;
+    bed.userData.grid.material.opacity = 0.35 * bedA;
+    bed.visible = bedA > 0;
     laser.visible = wireP < 1;
 
     uniforms.uPtsOpacity.value = (1 - 0.8 * wireP) * (1 - printP);
@@ -185,8 +202,8 @@ if (canvas) {
     const n = narrow();
     const camZ = n ? Math.max(8, 5 / camera.aspect) : 6.2;
     camera.position.set(0, 0, camZ);
-    const baseX = n ? 0 : 1.55, baseY = n ? 0.8 : 0;
-    pivot.position.x = baseX + (n ? 0 : -1.5) * finP;
+    const baseX = n ? 0 : 1.75, baseY = n ? 0.85 : 0;
+    pivot.position.x = baseX + (n ? 0 : -1.7) * finP;
     pivot.position.y = baseY + (n ? -0.25 : 0) * finP;
     pivot.scale.setScalar(1 - (n ? 0.3 : 0.12) * finP);
     spin.rotation.y = (reduce ? 0.6 : t * 0.12) + p * Math.PI * 1.15;
@@ -221,10 +238,25 @@ if (canvas) {
   });
   reads[0].classList.add("is-on");
 
+  // Tocar un paso lleva a ese momento del proceso
+  const proc = document.querySelector("[data-process]");
+  const stops = [0.12, 0.34, 0.66, 0.97];
+  steps.forEach((s, n) => {
+    s.setAttribute("role", "button"); s.tabIndex = 0;
+    const go = () => {
+      const y = proc.offsetTop + (proc.offsetHeight - window.innerHeight) * stops[n];
+      lenis ? lenis.scrollTo(y, { duration: 1.4 }) : window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    };
+    s.addEventListener("click", go);
+    s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
   // La escena se apaga al llegar a Trabajos
   ScrollTrigger.create({
     trigger: ".g-works", start: "top bottom", end: "top 30%", scrub: true,
     onUpdate: (self) => { canvas.style.opacity = String(1 - self.progress); visible = self.progress < 1; },
+    onLeaveBack: () => { canvas.style.opacity = "1"; visible = true; },
+    onLeave: () => { canvas.style.opacity = "0"; visible = false; },
   });
 }
 
@@ -232,9 +264,18 @@ if (canvas) {
 const track = document.querySelector("[data-track]");
 if (track) {
   const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+  const cards = track.querySelectorAll(".g-card");
+  const wbar = document.querySelector("[data-works-bar]");
+  const wnum = document.querySelector("[data-works-num]");
   gsap.to(track, {
     x: () => -dist(), ease: "none",
-    scrollTrigger: { trigger: "[data-hscroll]", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+    scrollTrigger: {
+      trigger: "[data-hscroll]", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        if (wbar) wbar.style.transform = `scaleX(${self.progress})`;
+        if (wnum) wnum.textContent = String(Math.min(cards.length, 1 + Math.round(self.progress * (cards.length - 1)))).padStart(2, "0");
+      },
+    },
   });
 }
 
