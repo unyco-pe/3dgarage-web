@@ -14,14 +14,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=20261215f">
-  <link rel="stylesheet" href="css/v2.css?v=v2i">
+  <link rel="stylesheet" href="css/v2.css?v=v3h">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="js/main.js?v=v2h" defer></script>
+  <script src="js/main.js?v=v3h" defer></script>
   <script src="js/vendor/gsap-3.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger-3.min.js" defer></script>
-  <script src="js/vendor/lenis-1.min.js" defer></script>
   <script type="importmap">{ "imports": { "three": "./js/vendor/three-0.170.module.min.js" } }</script>
-  <script type="module" src="js/garage3d.js?v=v2h"></script>
+  <script type="module" src="js/garage3d.js?v=v3h"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -127,8 +126,8 @@
         </div>
       </div>
       <div class="wrap g-hero-meta" aria-hidden="true">
-        <span>Archivo del taller: tapa de faro para Ducati</span>
-        <span class="g-scroll">Baja <i></i></span>
+        <span>En pantalla: tapa de faro para Ducati, hecha en el taller</span>
+        <span class="g-scroll">Baja para ver cómo se hizo <i></i></span>
       </div>
     </section>
 
@@ -167,34 +166,30 @@
             <p data-readout="2">Capa <b data-layer>000</b> / 413 · 0,15 mm</p>
             <p data-readout="3">Impresión <b>7 h 28 min</b></p>
           </div>
-          <figure class="g-installed" data-installed>
-            <img src="assets/media/triumph-01-800.webp" srcset="assets/media/triumph-01-800.webp 800w, assets/media/triumph-01.webp 1600w" sizes="(max-width: 900px) 70vw, 30vw" alt="Carenado negro impreso alrededor del faro de una moto Triumph" loading="lazy" decoding="async">
-            <figcaption>Así termina un trabajo: carenado para moto Triumph, instalado. <a href="trabajos.html#trabajo-triumph">Ver el trabajo</a></figcaption>
-          </figure>
+          <div class="g-installed g-cta-card" data-installed>
+            <p class="g-cta-k">Tu turno</p>
+            <p class="g-cta-t">¿Tienes un repuesto que ya no se consigue?</p>
+            <p class="g-cta-d">Escríbenos por WhatsApp con fotos y medidas. Te decimos cómo se hace y cuánto cuesta.</p>
+            <a class="btn btn-yellow" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
+            <a class="g-cta-link" href="trabajos.html">Ver 24 trabajos terminados <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="g-works" aria-labelledby="works-title" data-hscroll>
-      <div class="g-works-sticky">
+    <section class="g-works" aria-labelledby="works-title">
+      <div class="g-works-inner">
         <div class="wrap g-works-head">
           <h2 class="g-big" id="works-title">Trabajos</h2>
-          <p><b>25</b> trabajos reales · carros, motos, maquinaria y equipos</p>
+          <a class="btn btn-line g-works-all" href="trabajos.html">Ver los 24 trabajos <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="g-track" data-track>
+        <div class="wrap g-track">
           <a class="g-card" href="trabajos.html#trabajo-outlander"><img src="assets/media/outlander-01-800.webp" alt="Guardafango negro instalado en una Mitsubishi Outlander" loading="lazy" decoding="async"><span class="g-card-kind">Carro · Body kit</span><span class="g-card-title">Guardafango para Mitsubishi Outlander</span></a>
           <a class="g-card g-card-wide" href="trabajos.html#trabajo-bora"><video data-src="assets/media/v-bora-montada.mp4" poster="assets/media/v-bora-montada-poster.webp" muted loop playsinline preload="none" aria-label="Toma de aire instalada en un VW Bora"></video><span class="g-card-kind">Carro · Exterior</span><span class="g-card-title">Toma de aire para VW Bora</span></a>
           <a class="g-card" href="trabajos.html#trabajo-conector"><img src="assets/media/conector-04-800.webp" alt="Serie de conectores de tubos impresos en negro" loading="lazy" decoding="async"><span class="g-card-kind">Equipos · En serie</span><span class="g-card-title">Conector de tubos descontinuado</span></a>
           <a class="g-card" href="trabajos.html#trabajo-evo"><img src="assets/media/evo-01-800.webp" alt="Consola con relojes y botonera en un Mitsubishi Evo" loading="lazy" decoding="async"><span class="g-card-kind">Carro · Interior</span><span class="g-card-title">Consola para Mitsubishi Evo</span></a>
           <a class="g-card g-card-wide" href="trabajos.html#trabajo-macan"><img src="assets/media/macan-01-800.webp" alt="Prueba del spoiler delantero en un Porsche Macan" loading="lazy" decoding="async"><span class="g-card-kind">Carro · Exterior</span><span class="g-card-title">Spoiler delantero para Porsche Macan</span></a>
-          <a class="g-card" href="trabajos.html#trabajo-estribos"><img src="assets/media/estribos-02-800.webp" alt="Dos estribos impresos en PETG con fibra de carbono" loading="lazy" decoding="async"><span class="g-card-kind">Escaneo 3D</span><span class="g-card-title">Estribos para montura</span></a>
           <a class="g-card" href="trabajos.html#trabajo-lambretta"><img src="assets/media/lambretta-01-800.webp" alt="Frontal impreso para una Lambretta" loading="lazy" decoding="async"><span class="g-card-kind">Moto · Repuesto</span><span class="g-card-title">Frontal para Lambretta</span></a>
-          <a class="g-card g-card-end" href="trabajos.html"><span class="g-card-title">Ver los 25 trabajos</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="wrap g-works-foot" aria-hidden="true">
-          <span><b data-works-num>01</b> / 08</span>
-          <span class="g-works-bar"><i data-works-bar></i></span>
-          <span>Baja para recorrer</span>
         </div>
       </div>
     </section>
@@ -202,12 +197,11 @@
     <section class="g-lines wrap" aria-labelledby="lines-title">
       <h2 class="g-label" id="lines-title">Qué fabricamos</h2>
       <ul class="g-lines-list">
-        <li><a href="trabajos.html" data-preview="assets/media/serie1-01-800.webp"><span class="g-line-n">01</span><span class="g-line-name">Vehículos</span><span class="g-line-desc">Repuestos, body kits, consolas y soportes para carros, motos y bicis.</span></a></li>
-        <li><a href="trabajos.html#trabajo-conector" data-preview="assets/media/conector-01-800.webp"><span class="g-line-n">02</span><span class="g-line-name">Maquinaria y equipos</span><span class="g-line-desc">Réplicas de repuestos descontinuados, engranajes y adaptadores.</span></a></li>
-        <li><a href="trabajos.html#trabajo-conectores-tpu" data-preview="assets/media/bmw-luces-02-800.webp"><span class="g-line-n">03</span><span class="g-line-name">En serie</span><span class="g-line-desc">Una unidad o una serie igual, sin pedido mínimo.</span></a></li>
-        <li><a href="trabajos.html#trabajo-escaneo" data-preview="assets/media/escaneo-marcadores-02-800.webp"><span class="g-line-n">04</span><span class="g-line-name">Escaneo 3D</span><span class="g-line-desc">La forma exacta del original, lista para copiarla o mejorarla.</span></a></li>
+        <li><a href="trabajos.html"><span class="g-line-n">01</span><span class="g-line-name">Vehículos</span><span class="g-line-desc">Repuestos, body kits, consolas y soportes para carros, motos y bicis.</span><span class="g-line-thumb"><img src="assets/media/serie1-01-800.webp" alt="" loading="lazy" decoding="async"></span></a></li>
+        <li><a href="trabajos.html#trabajo-conector"><span class="g-line-n">02</span><span class="g-line-name">Maquinaria y equipos</span><span class="g-line-desc">Réplicas de repuestos descontinuados, engranajes y adaptadores.</span><span class="g-line-thumb"><img src="assets/media/conector-01-800.webp" alt="" loading="lazy" decoding="async"></span></a></li>
+        <li><a href="trabajos.html#trabajo-conectores-tpu"><span class="g-line-n">03</span><span class="g-line-name">En serie</span><span class="g-line-desc">Una unidad o una serie igual, sin pedido mínimo.</span><span class="g-line-thumb"><img src="assets/media/bmw-luces-02-800.webp" alt="" loading="lazy" decoding="async"></span></a></li>
+        <li><a href="trabajos.html#trabajo-escaneo"><span class="g-line-n">04</span><span class="g-line-name">Escaneo 3D</span><span class="g-line-desc">La forma exacta del original, lista para copiarla o mejorarla.</span><span class="g-line-thumb"><img src="assets/media/escaneo-marcadores-02-800.webp" alt="" loading="lazy" decoding="async"></span></a></li>
       </ul>
-      <img class="g-lines-preview" data-lines-preview alt="" aria-hidden="true">
     </section>
 
     <section class="g-info" id="materiales" aria-label="Materiales y preguntas">

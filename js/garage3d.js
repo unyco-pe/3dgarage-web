@@ -12,26 +12,13 @@ const YELLOW = new THREE.Color("#ddd06a");
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Scroll suave (Lenis) sincronizado con GSAP
-let lenis = null;
-if (!reduce && window.Lenis) {
-  lenis = new window.Lenis({ lerp: 0.11 });
-  window.__lenis = lenis; // para probar desde la consola
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const target = document.querySelector(a.getAttribute("href"));
-      if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: 0 }); }
-    });
-  });
-}
+// Scroll nativo del navegador (sin suavizado artificial: se siente más directo y no marea)
+const lenis = null;
 
 // Título del inicio: cada línea sube al cargar
 document.querySelectorAll(".g-line").forEach((l) => { l.innerHTML = `<span class="g-line-inner">${l.innerHTML}</span>`; });
 if (!reduce) {
-  gsap.from(".g-line-inner", { yPercent: 110, duration: 1.1, stagger: 0.09, ease: "power4.out", delay: 0.15 });
+  gsap.from(".g-line-inner", { yPercent: 100, duration: 0.8, stagger: 0.06, ease: "power3.out", delay: 0.1 });
   gsap.from(".g-kicker, .g-hero-lead, .g-hero .hero-actions, .g-hero-meta", { opacity: 0, y: 18, duration: 0.9, stagger: 0.08, ease: "power3.out", delay: 0.5 });
 }
 
@@ -163,11 +150,6 @@ if (canvas) {
     canvas.classList.add("is-ready");
   });
 
-  // Mouse: inclina un poco la escena
-  window.addEventListener("pointermove", (e) => {
-    state.mouseX = e.clientX / window.innerWidth - 0.5;
-    state.mouseY = e.clientY / window.innerHeight - 0.5;
-  }, { passive: true });
 
   // Escena en cada cuadro
   const clock = new THREE.Clock();
@@ -180,16 +162,16 @@ if (canvas) {
     const minX = bounds.min.x - 0.1, maxX = bounds.max.x + 0.1;
 
     // Escaneo: en el inicio la línea recorre la tapa sola; en el proceso la mueve el scroll
-    const loop = ((t * 0.22) % 1.3) - 0.15;
+    const loop = ((t * 0.12) % 1.4) - 0.2;
     const sweep = p > 0.001 ? minX + (maxX - minX) * scanP : minX + (maxX - minX) * loop;
     uniforms.uSweep.value = p > 0.001 && scanP >= 1 ? 99 : sweep;
     laser.position.x = sweep;
-    laser.material.opacity = 0.9 * (1 - wireP);
+    laser.material.opacity = 0.9 * (1 - clamp01(wireP * 3));
     const bedA = clamp01(printP * 4) * (1 - finP);
     bed.userData.plate.material.opacity = 0.7 * bedA;
     bed.userData.grid.material.opacity = 0.35 * bedA;
     bed.visible = bedA > 0;
-    laser.visible = wireP < 1;
+    laser.visible = wireP < 0.34;
 
     uniforms.uPtsOpacity.value = (1 - 0.8 * wireP) * (1 - printP);
     points.visible = printP < 1;
@@ -202,12 +184,12 @@ if (canvas) {
     const n = narrow();
     const camZ = n ? Math.max(8, 5 / camera.aspect) : 6.2;
     camera.position.set(0, 0, camZ);
-    const baseX = n ? 0 : 1.75, baseY = n ? 0.85 : 0;
-    pivot.position.x = baseX + (n ? 0 : -1.7) * finP;
+    const baseX = n ? 0 : 2.05, baseY = n ? 1.45 - 0.6 * clamp01(p * 6) : 0;
+    pivot.position.x = baseX + (n ? 0 : -2.0) * finP;
     pivot.position.y = baseY + (n ? -0.25 : 0) * finP;
     pivot.scale.setScalar(1 - (n ? 0.3 : 0.12) * finP);
-    spin.rotation.y = (reduce ? 0.6 : t * 0.12) + p * Math.PI * 1.15;
-    spin.rotation.x = 0.95 + state.mouseY * 0.15 - finP * 0.25;
+    spin.rotation.y = (reduce ? 0.6 : t * 0.04) + p * Math.PI * 0.55;
+    spin.rotation.x = 0.95 - finP * 0.25;
     pivot.rotation.y = state.mouseX * 0.25;
     renderer.render(scene, camera);
   });
@@ -260,39 +242,6 @@ if (canvas) {
   });
 }
 
-// ---------- Trabajos: carril horizontal ----------
-const track = document.querySelector("[data-track]");
-if (track) {
-  const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-  const cards = track.querySelectorAll(".g-card");
-  const wbar = document.querySelector("[data-works-bar]");
-  const wnum = document.querySelector("[data-works-num]");
-  gsap.to(track, {
-    x: () => -dist(), ease: "none",
-    scrollTrigger: {
-      trigger: "[data-hscroll]", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        if (wbar) wbar.style.transform = `scaleX(${self.progress})`;
-        if (wnum) wnum.textContent = String(Math.min(cards.length, 1 + Math.round(self.progress * (cards.length - 1)))).padStart(2, "0");
-      },
-    },
-  });
-}
-
-// ---------- Qué fabricamos: foto que sigue al cursor ----------
-const lines = document.querySelector(".g-lines");
-const prev = document.querySelector("[data-lines-preview]");
-if (lines && prev && window.matchMedia("(hover: hover)").matches) {
-  lines.querySelectorAll("[data-preview]").forEach((a) => {
-    a.addEventListener("mouseenter", () => { prev.src = a.dataset.preview; prev.classList.add("is-on"); });
-    a.addEventListener("mouseleave", () => prev.classList.remove("is-on"));
-  });
-  lines.addEventListener("mousemove", (e) => {
-    const r = lines.getBoundingClientRect();
-    gsap.to(prev, { left: e.clientX - r.left, top: e.clientY - r.top, duration: 0.5, ease: "power3.out" });
-  });
-}
-
 // ---------- Cotizador: arma el mensaje de WhatsApp ----------
 const quote = document.querySelector("[data-quote]");
 if (quote) {
@@ -323,6 +272,6 @@ if (quote) {
 // Secciones que entran con el scroll
 if (!reduce) {
   gsap.utils.toArray(".g-lines-list li, .g-q").forEach((el) => {
-    gsap.from(el, { opacity: 0, y: 40, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    gsap.from(el, { opacity: 0, y: 12, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
   });
 }

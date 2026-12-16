@@ -15,7 +15,7 @@ Luego abre `http://localhost:8043/`.
 ## Estructura
 
 - Rama `v2` (rediseño en curso): dos páginas reales, `index.html` (inicio con proceso, trabajos, materiales, preguntas y cotizador) y `trabajos.html`. `como-trabajamos.html` y `cotizar.html` solo redirigen a `index.html#proceso` y `index.html#cotizar` para no romper enlaces viejos. Cabecera, pie e íconos se repiten en las 2: si cambias uno, cámbialo en ambas.
-- `css/v2.css`, `js/garage3d.js` (escena 3D del inicio) y `js/trabajos-v2.js`: estilos y animaciones del rediseño. Usan three.js 0.170, GSAP 3 con ScrollTrigger y Lenis, copiados en `js/vendor/` (sin compilar).
+- `css/v2.css`, `js/garage3d.js` (escena 3D del inicio) y `js/trabajos-v2.js`: estilos y animaciones del rediseño. Usan three.js 0.170, GSAP 3 con ScrollTrigger, copiados en `js/vendor/` (sin compilar).
 - `assets/3d/tapa-ducati.glb`: tapa de faro para Ducati del taller, convertida desde el STL (318 KB).
 - `css/site.css`: estilos. Colores, tipografía y medidas en las variables de `:root`.
 - `js/main.js`: menú, filtros, visor de trabajos, recorrido del proceso, videos y botones de WhatsApp.
