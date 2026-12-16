@@ -16,8 +16,14 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=20261215f">
+  <link rel="stylesheet" href="css/v2.css?v=v2d">
   <script>document.documentElement.classList.add("js")</script>
   <script src="js/main.js?v=20261215f" defer></script>
+  <script src="js/vendor/gsap-3.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger-3.min.js" defer></script>
+  <script src="js/vendor/lenis-1.min.js" defer></script>
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three-0.170.module.min.js" } }</script>
+  <script type="module" src="js/garage3d.js?v=v2d"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -108,215 +114,127 @@
     </div>
   </header>
 
-  <main id="contenido">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">Taller de impresión 3D · Lima</p>
-          <h1 id="hero-title">Repuestos y accesorios <span class="hl">impresos en 3D</span></h1>
-          <p class="hero-lead">Para carros, motos, maquinaria y equipos. Repuestos descontinuados, body kits, producción en serie y escaneo 3D.</p>
-          <ul class="hero-types" aria-label="Para qué trabajamos">
-            <li><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carros</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#t-motorbike"/></svg> Motos</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#t-bike"/></svg> Bicis</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#t-scooter"/></svg> Scooters</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg> Equipos</li>
-          </ul>
-          <div class="hero-actions">
-            <a class="btn btn-yellow" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
-            <a class="btn btn-line" href="trabajos.html">Ver trabajos <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
+  <main id="contenido" class="v2">
+    <canvas class="g3d" data-g3d aria-hidden="true"></canvas>
+
+    <section class="g-hero" aria-labelledby="hero-title">
+      <div class="wrap g-hero-inner">
+        <p class="g-kicker"><span class="g-dot" aria-hidden="true"></span> Taller de impresión 3D · Lima</p>
+        <h1 id="hero-title" class="g-hero-title"><span class="g-line">Repuestos que</span> <span class="g-line">ya no se consiguen,</span> <span class="g-line"><span class="hl">impresos en 3D</span></span></h1>
+        <p class="g-hero-lead">Escaneamos el original, lo diseñamos y lo imprimimos en el material correcto. Para carros, motos, maquinaria y equipos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
+          <a class="btn btn-line" href="#proceso">Ver cómo se hace <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="mosaic">
-          <a class="tile tile-tall" href="trabajos.html#trabajo-outlander"><img src="assets/media/outlander-01-800.webp" srcset="assets/media/outlander-01-800.webp 800w, assets/media/outlander-01.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="Guardafango negro impreso en una Mitsubishi Outlander" decoding="async"><span class="tile-tag">Mitsubishi Outlander</span></a>
-          <a class="tile " href="trabajos.html#trabajo-evo"><img src="assets/media/evo-01-800.webp" srcset="assets/media/evo-01-800.webp 800w, assets/media/evo-01.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="Consola con relojes y botonera en un Mitsubishi Evo" decoding="async"><span class="tile-tag">Mitsubishi Evo</span></a>
-          <a class="tile " href="como-trabajamos.html"><video data-src="assets/media/v-impresion-camara.mp4" poster="assets/media/v-impresion-camara-poster.webp" muted loop playsinline preload="none" aria-label="Impresora 3D del taller trabajando"></video><span class="tile-tag">Impresión en el taller</span></a>
+      </div>
+      <div class="wrap g-hero-meta" aria-hidden="true">
+        <span>Archivo del taller: tapa de faro para Ducati</span>
+        <span class="g-scroll">Baja <i></i></span>
+      </div>
+    </section>
+
+    <section class="g-process" id="proceso" aria-labelledby="proceso-title" data-process>
+      <div class="g-process-sticky">
+        <div class="wrap g-process-grid">
+          <div class="g-process-copy">
+            <h2 class="g-label" id="proceso-title">Del original al repuesto</h2>
+            <ol class="g-steps">
+              <li class="g-step is-on" data-step="0">
+                <span class="g-step-n">01</span>
+                <h3>Escaneamos</h3>
+                <p>Pegamos puntos en la superficie y la escaneamos. Así tenemos sus medidas exactas.</p>
+              </li>
+              <li class="g-step" data-step="1">
+                <span class="g-step-n">02</span>
+                <h3>Diseñamos</h3>
+                <p>Diseñamos en la computadora, sobre el escaneo. Se corrige lo que fallaba en el original.</p>
+              </li>
+              <li class="g-step" data-step="2">
+                <span class="g-step-n">03</span>
+                <h3>Imprimimos</h3>
+                <p>Se imprime capa por capa, en el material correcto para cada uso.</p>
+              </li>
+              <li class="g-step" data-step="3">
+                <span class="g-step-n">04</span>
+                <h3>Probamos e instalamos</h3>
+                <p>Probamos en el vehículo o el equipo. Si algo no queda bien, se corrige antes de la versión final.</p>
+              </li>
+            </ol>
+            <div class="g-progress" aria-hidden="true"><i data-progress></i></div>
+          </div>
+          <div class="g-readout" aria-hidden="true">
+            <p data-readout="0">Medidas <b>192 × 237 × 62 mm</b></p>
+            <p data-readout="1">Malla <b>31 706 triángulos</b></p>
+            <p data-readout="2">Capa <b data-layer>000</b> / 413 · 0,15 mm</p>
+            <p data-readout="3">Impresión <b>7 h 28 min</b></p>
+          </div>
+          <figure class="g-installed" data-installed>
+            <img src="assets/media/triumph-01-800.webp" srcset="assets/media/triumph-01-800.webp 800w, assets/media/triumph-01.webp 1600w" sizes="(max-width: 900px) 70vw, 30vw" alt="Carenado negro impreso alrededor del faro de una moto Triumph" loading="lazy" decoding="async">
+            <figcaption>Así termina un trabajo: carenado para moto Triumph, instalado. <a href="trabajos.html#trabajo-triumph">Ver el trabajo</a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <div class="ticker" aria-label="Marcas con las que trabajamos">
-      <div class="ticker-track"><ul><li><svg class="brand-logo" aria-hidden="true"><use href="#b-toyota"/></svg><span>Toyota</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-volkswagen"/></svg><span>Volkswagen</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-mitsubishi"/></svg><span>Mitsubishi</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-bmw"/></svg><span>BMW</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-porsche"/></svg><span>Porsche</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-fiat"/></svg><span>Fiat</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-honda"/></svg><span>Honda</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-yamahamotorcorporation"/></svg><span>Yamaha</span></li><li><span>Kawasaki</span></li><li><span>Triumph</span></li><li><span>Lambretta</span></li></ul><ul aria-hidden="true"><li><svg class="brand-logo" aria-hidden="true"><use href="#b-toyota"/></svg><span>Toyota</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-volkswagen"/></svg><span>Volkswagen</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-mitsubishi"/></svg><span>Mitsubishi</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-bmw"/></svg><span>BMW</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-porsche"/></svg><span>Porsche</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-fiat"/></svg><span>Fiat</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-honda"/></svg><span>Honda</span></li><li><svg class="brand-logo" aria-hidden="true"><use href="#b-yamahamotorcorporation"/></svg><span>Yamaha</span></li><li><span>Kawasaki</span></li><li><span>Triumph</span></li><li><span>Lambretta</span></li></ul></div>
-    </div>
-
-    <section class="section car3d-section" aria-labelledby="car3d-title" data-car3d>
-      <div class="wrap">
-        <p class="hero-kicker">Vista 3D</p>
-        <h2 class="section-title" id="car3d-title">Qué hacemos en un vehículo</h2>
-        <p class="section-lead">Gira la camioneta y toca un número. Cada punto lleva a un trabajo real del taller.</p>
-        <div class="car3d">
-          <div class="car3d-stage">
-            <model-viewer data-car3d-model data-src="assets/3d/lightbody-85.glb" alt="Camioneta en 3D con puntos en el capó, el parachoques, el guardafango, el tablero y las luces del techo" camera-controls disable-zoom disable-tap interaction-prompt="none" auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" camera-orbit="40deg 72deg 78%" camera-target="0m 0.95m 0m" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 88deg auto" interpolation-decay="120" shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" tone-mapping="aces">
-              <button class="car3d-dot" type="button" slot="hotspot-0" data-spot="0" data-position="1.3m 1.2m 0m" data-normal="0m 1m 0m" aria-label="Toma de aire">1</button>
-              <button class="car3d-dot" type="button" slot="hotspot-1" data-spot="1" data-position="2.42m 0.5m 0.35m" data-normal="1m 0m 0m" aria-label="Spoiler delantero">2</button>
-              <button class="car3d-dot" type="button" slot="hotspot-2" data-spot="2" data-position="1.62m 0.95m 0.95m" data-normal="0m 0m 1m" aria-label="Guardafango">3</button>
-              <button class="car3d-dot" type="button" slot="hotspot-3" data-spot="3" data-position="0.75m 1.15m 0m" data-normal="1m 0m 0m" aria-label="Consola y tablero">4</button>
-              <button class="car3d-dot" type="button" slot="hotspot-4" data-spot="4" data-position="-0.55m 1.9m 0m" data-normal="0m 1m 0m" aria-label="Soportes de luces">5</button>
-            </model-viewer>
-            <p class="car3d-hint" aria-hidden="true"><svg class="icon"><use href="#t-rotate"/></svg> Arrastra para girar</p>
-          </div>
-          <ol class="car3d-list">
-            <li class="car3d-item" data-spot-item="0" data-orbit="70deg 52deg 4.2m" data-target="1.25m 1.2m 0m">
-              <button class="car3d-item-btn" type="button" aria-expanded="false"><span class="car3d-n">1</span> Toma de aire</button>
-              <div class="car3d-detail">
-                <img src="assets/media/v-bora-montada-poster.webp" alt="Toma de aire con rejilla instalada en un VW Bora" loading="lazy" decoding="async">
-                <p>Rejilla tipo panal diseñada sobre el escaneo del parachoques de un VW Bora.</p>
-                <a class="car3d-link" href="trabajos.html#trabajo-bora">Ver el trabajo <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-            <li class="car3d-item" data-spot-item="1" data-orbit="62deg 82deg 3.6m" data-target="2.3m 0.6m 0.2m">
-              <button class="car3d-item-btn" type="button" aria-expanded="false"><span class="car3d-n">2</span> Spoiler delantero</button>
-              <div class="car3d-detail">
-                <img src="assets/media/macan-01-800.webp" alt="Prueba del spoiler delantero en un Porsche Macan" loading="lazy" decoding="async">
-                <p>Prueba del spoiler presentada en el parachoques de un Porsche Macan.</p>
-                <a class="car3d-link" href="trabajos.html#trabajo-macan">Ver el trabajo <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-            <li class="car3d-item" data-spot-item="2" data-orbit="18deg 78deg 4m" data-target="1.5m 0.85m 0.9m">
-              <button class="car3d-item-btn" type="button" aria-expanded="false"><span class="car3d-n">3</span> Guardafango</button>
-              <div class="car3d-detail">
-                <img src="assets/media/outlander-01-800.webp" alt="Guardafango negro instalado en una Mitsubishi Outlander" loading="lazy" decoding="async">
-                <p>Guardafango ancho para una Mitsubishi Outlander. Primero una prueba en blanco y después el final en negro.</p>
-                <a class="car3d-link" href="trabajos.html#trabajo-outlander">Ver el trabajo <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-            <li class="car3d-item" data-spot-item="3" data-orbit="88deg 66deg 3.4m" data-target="0.75m 1.15m 0m">
-              <button class="car3d-item-btn" type="button" aria-expanded="false"><span class="car3d-n">4</span> Consola y tablero</button>
-              <div class="car3d-detail">
-                <img src="assets/media/evo-01-800.webp" alt="Consola con relojes y botonera en un Mitsubishi Evo" loading="lazy" decoding="async">
-                <p>Consola con relojes y botonera, y marco para la pantalla del tablero de un Mitsubishi Evo.</p>
-                <a class="car3d-link" href="trabajos.html#trabajo-evo">Ver el trabajo <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-            <li class="car3d-item" data-spot-item="4" data-orbit="-35deg 58deg 4.6m" data-target="-0.55m 1.75m 0m">
-              <button class="car3d-item-btn" type="button" aria-expanded="false"><span class="car3d-n">5</span> Soportes de luces</button>
-              <div class="car3d-detail">
-                <img src="assets/media/bmw-luces-01-800.webp" alt="Soporte de luces impreso en negro" loading="lazy" decoding="async">
-                <p>Soportes para luces auxiliares, fabricados en cantidad para una moto BMW.</p>
-                <a class="car3d-link" href="trabajos.html#trabajo-bmw-luces">Ver el trabajo <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-          </ol>
+    <section class="g-works" aria-labelledby="works-title" data-hscroll>
+      <div class="g-works-sticky">
+        <div class="wrap g-works-head">
+          <h2 class="g-big" id="works-title">Trabajos</h2>
+          <p><b>25</b> trabajos reales · carros, motos, maquinaria y equipos</p>
         </div>
-        <p class="car3d-credit">Modelo 3D: <a href="https://sketchfab.com/3d-models/lightbody-lifted-85-low-poly-model-67beae18c3d24be68f9c8f0ec382d8e3" target="_blank" rel="noopener">“Lightbody Lifted ’85”</a> de Daniel Zhabotinsky, licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Los trabajos de cada punto son de otros vehículos.</p>
+        <div class="g-track" data-track>
+          <a class="g-card" href="trabajos.html#trabajo-outlander"><img src="assets/media/outlander-01-800.webp" alt="Guardafango negro instalado en una Mitsubishi Outlander" loading="lazy" decoding="async"><span class="g-card-kind">Carro · Body kit</span><span class="g-card-title">Guardafango para Mitsubishi Outlander</span></a>
+          <a class="g-card g-card-wide" href="trabajos.html#trabajo-bora"><video data-src="assets/media/v-bora-montada.mp4" poster="assets/media/v-bora-montada-poster.webp" muted loop playsinline preload="none" aria-label="Toma de aire instalada en un VW Bora"></video><span class="g-card-kind">Carro · Exterior</span><span class="g-card-title">Toma de aire para VW Bora</span></a>
+          <a class="g-card" href="trabajos.html#trabajo-conector"><img src="assets/media/conector-04-800.webp" alt="Serie de conectores de tubos impresos en negro" loading="lazy" decoding="async"><span class="g-card-kind">Equipos · En serie</span><span class="g-card-title">Conector de tubos descontinuado</span></a>
+          <a class="g-card" href="trabajos.html#trabajo-evo"><img src="assets/media/evo-01-800.webp" alt="Consola con relojes y botonera en un Mitsubishi Evo" loading="lazy" decoding="async"><span class="g-card-kind">Carro · Interior</span><span class="g-card-title">Consola para Mitsubishi Evo</span></a>
+          <a class="g-card g-card-wide" href="trabajos.html#trabajo-macan"><img src="assets/media/macan-01-800.webp" alt="Prueba del spoiler delantero en un Porsche Macan" loading="lazy" decoding="async"><span class="g-card-kind">Carro · Exterior</span><span class="g-card-title">Spoiler delantero para Porsche Macan</span></a>
+          <a class="g-card" href="trabajos.html#trabajo-estribos"><img src="assets/media/estribos-02-800.webp" alt="Dos estribos impresos en PETG con fibra de carbono" loading="lazy" decoding="async"><span class="g-card-kind">Escaneo 3D</span><span class="g-card-title">Estribos para montura</span></a>
+          <a class="g-card" href="trabajos.html#trabajo-lambretta"><img src="assets/media/lambretta-01-800.webp" alt="Frontal impreso para una Lambretta" loading="lazy" decoding="async"><span class="g-card-kind">Moto · Repuesto</span><span class="g-card-title">Frontal para Lambretta</span></a>
+          <a class="g-card g-card-end" href="trabajos.html"><span class="g-card-title">Ver los 25 trabajos</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="hacemos-title">
-      <h2 class="section-title" id="hacemos-title">Qué fabricamos</h2>
-      <ul class="services">
-        <li class="service">
-          <a href="trabajos.html#trabajo-lambretta">
-            <span class="service-media"><img src="assets/media/lambretta-01-800.webp" alt="Frontal impreso para una Lambretta" loading="lazy" decoding="async"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg></span></span>
-            <span class="service-title">Repuestos</span>
-            <span class="service-text">Descontinuados o difíciles de conseguir.</span>
-          </a>
-        </li>
-        <li class="service">
-          <a href="trabajos.html#trabajo-serie1">
-            <span class="service-media"><img src="assets/media/serie1-01-800.webp" alt="Alerón impreso en un BMW Serie 1" loading="lazy" decoding="async"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg></span></span>
-            <span class="service-title">Body kits</span>
-            <span class="service-text">Alerones, guardafangos, spoilers y tomas de aire.</span>
-          </a>
-        </li>
-        <li class="service">
-          <a href="trabajos.html#trabajo-conector">
-            <span class="service-media"><img src="assets/media/conector-04-800.webp" alt="Serie de conectores de tubos impresos en negro" loading="lazy" decoding="async"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#t-stack-2"/></svg></span></span>
-            <span class="service-title">En serie</span>
-            <span class="service-text">Una unidad o una serie igual, sin pedido mínimo.</span>
-          </a>
-        </li>
-        <li class="service">
-          <a href="trabajos.html#trabajo-escaneo">
-            <span class="service-media"><img src="assets/media/v-escaneo-repuesto-poster.webp" alt="Escaneo 3D de un repuesto en el taller" loading="lazy" decoding="async"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#t-scan"/></svg></span></span>
-            <span class="service-title">Escaneo 3D</span>
-            <span class="service-text">La forma exacta del original, lista para copiarla o mejorarla.</span>
-          </a>
-        </li>
+    <section class="g-lines wrap" aria-labelledby="lines-title">
+      <h2 class="g-label" id="lines-title">Qué fabricamos</h2>
+      <ul class="g-lines-list">
+        <li><a href="trabajos.html" data-preview="assets/media/serie1-01-800.webp"><span class="g-line-n">01</span><span class="g-line-name">Vehículos</span><span class="g-line-desc">Repuestos, body kits, consolas y soportes para carros, motos y bicis.</span></a></li>
+        <li><a href="trabajos.html#trabajo-conector" data-preview="assets/media/conector-01-800.webp"><span class="g-line-n">02</span><span class="g-line-name">Maquinaria y equipos</span><span class="g-line-desc">Réplicas de repuestos descontinuados, engranajes y adaptadores.</span></a></li>
+        <li><a href="trabajos.html#trabajo-conectores-tpu" data-preview="assets/media/bmw-luces-02-800.webp"><span class="g-line-n">03</span><span class="g-line-name">En serie</span><span class="g-line-desc">Una unidad o una serie igual, sin pedido mínimo.</span></a></li>
+        <li><a href="trabajos.html#trabajo-escaneo" data-preview="assets/media/escaneo-marcadores-02-800.webp"><span class="g-line-n">04</span><span class="g-line-name">Escaneo 3D</span><span class="g-line-desc">La forma exacta del original, lista para copiarla o mejorarla.</span></a></li>
       </ul>
+      <img class="g-lines-preview" data-lines-preview alt="" aria-hidden="true">
     </section>
 
-    <section class="section section-dark-2" aria-labelledby="trabajos-title">
-      <div class="wrap">
-        <div class="section-row">
-          <h2 class="section-title" id="trabajos-title">Trabajos</h2>
-          <a class="btn btn-line" href="trabajos.html">Ver los 18 <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <ul class="works" data-works>
-        <li class="work" id="trabajo-bora" data-cat="carros">
-          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="v:v-bora-montada|v:v-diseno-bora|v:v-bora-rejilla" data-alts="Video de la toma de aire instalada en el Bora|Video del diseño sobre el escaneo del parachoques|Video de la rejilla presentada en el parachoques" data-spec="Vehículo=Volkswagen Bora|Trabajo=Toma de aire con rejilla">
-            <span class="work-media"><video data-src="assets/media/v-bora-montada.mp4" poster="assets/media/v-bora-montada-poster.webp" muted loop playsinline preload="none" aria-label="Video de la toma de aire instalada en el Bora"></video><span class="work-badges"><span class="badge">Video</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 3</span></span>
-            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carro · Exterior</span>
-            <span class="work-title">Toma de aire para VW Bora</span>
-            <span class="work-text">Rejilla tipo panal diseñada sobre el escaneo del parachoques.</span>
-          </button>
-        </li>
-        <li class="work" id="trabajo-4runner" data-cat="carros">
-          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="4runner-01|v:v-4runner-impresion|4runner-02|4runner-03" data-alts="4Runner con el accesorio instalado|Video de la impresora fabricando el accesorio|Frente del 4Runner con el accesorio|4Runner con el accesorio, vista de frente" data-spec="Vehículo=Toyota 4Runner|Trabajo=Accesorio exterior">
-            <span class="work-media"><img src="assets/media/4runner-01-800.webp" srcset="assets/media/4runner-01-800.webp 800w, assets/media/4runner-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="4Runner con el accesorio instalado" loading="lazy" decoding="async"><span class="work-badges"><span class="badge">Video</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 4</span></span>
-            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carro · Exterior</span>
-            <span class="work-title">Accesorio para Toyota 4Runner</span>
-            <span class="work-text">Impreso en el taller y probado en la camioneta.</span>
-          </button>
-        </li>
-        <li class="work" id="trabajo-triumph" data-cat="motos">
-          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="triumph-01|triumph-02|triumph-03|triumph-04|triumph-05" data-alts="Carenado negro alrededor del faro de la Triumph|Carenado instalado sobre el faro|Carenado visto de lado|Partes del carenado en negro y en blanco|Faro con el carenado" data-spec="Vehículo=Triumph|Trabajo=Carenado delantero">
-            <span class="work-media"><img src="assets/media/triumph-01-800.webp" srcset="assets/media/triumph-01-800.webp 800w, assets/media/triumph-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Carenado negro alrededor del faro de la Triumph" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 5</span></span>
-            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-motorbike"/></svg> Moto · Carenado</span>
-            <span class="work-title">Carenado para moto Triumph</span>
-            <span class="work-text">Carenado diseñado alrededor del faro original.</span>
-          </button>
-        </li>
-        <li class="work" id="trabajo-fiat600" data-cat="carros">
-          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="fiat600-01|fiat600-04|fiat600-02|fiat600-03|fiat600-05" data-alts="Fiat 600 rojo con puntos de escaneo|Alerón instalado en el Fiat 600|Alerón sobre la luneta|Alerón visto de cerca|Fiat 600 en el taller" data-spec="Vehículo=Fiat 600|Trabajo=Alerón y accesorios de carrocería|Estado=En proceso">
-            <span class="work-media"><img src="assets/media/fiat600-01-800.webp" srcset="assets/media/fiat600-01-800.webp 800w, assets/media/fiat600-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Fiat 600 rojo con puntos de escaneo" loading="lazy" decoding="async"><span class="work-badges"><span class="badge badge-yellow">En proceso</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 5</span></span>
-            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carro · Body kit</span>
-            <span class="work-title">Body kit para Fiat 600</span>
-            <span class="work-text">Alerón y accesorios de carrocería. Trabajo en proceso.</span>
-          </button>
-        </li>
-        <li class="work" id="trabajo-macan" data-cat="carros">
-          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="macan-01|macan-02" data-alts="Porsche Macan azul con la prueba del spoiler|Prueba del spoiler en el parachoques" data-spec="Vehículo=Porsche Macan|Trabajo=Spoiler delantero">
-            <span class="work-media"><img src="assets/media/macan-01-800.webp" srcset="assets/media/macan-01-800.webp 800w, assets/media/macan-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Porsche Macan azul con la prueba del spoiler" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 2</span></span>
-            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carro · Exterior</span>
-            <span class="work-title">Spoiler delantero para Porsche Macan</span>
-            <span class="work-text">Prueba del spoiler presentada en el parachoques.</span>
-          </button>
-        </li>
-        <li class="work" id="trabajo-yamaha" data-cat="motos">
-          <button class="work-btn" type="button" aria-haspopup="dialog" data-media="yamaha-01|yamaha-02|yamaha-03|yamaha-04" data-alts="Prueba impresa en morado junto a la tapa del motor|Prueba impresa sobre la tapa|Tapa del motor junto al diseño en pantalla|Protector listo para imprimir" data-spec="Vehículo=Yamaha|Trabajo=Protector de tapa de motor">
-            <span class="work-media"><img src="assets/media/yamaha-01-800.webp" srcset="assets/media/yamaha-01-800.webp 800w, assets/media/yamaha-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Prueba impresa en morado junto a la tapa del motor" loading="lazy" decoding="async"><span class="work-badges"></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 4</span></span>
-            <span class="work-kind"><svg class="icon" aria-hidden="true"><use href="#t-motorbike"/></svg> Moto · Protección</span>
-            <span class="work-title">Protector de motor para Yamaha</span>
-            <span class="work-text">Diseñado sobre la tapa original. Antes del final se hizo una prueba.</span>
-          </button>
-        </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section wrap" aria-labelledby="pasos-title">
-      <div class="section-row">
-        <h2 class="section-title" id="pasos-title">Cómo cotizar</h2>
-        <a class="btn btn-line" href="como-trabajamos.html">Cómo trabajamos <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <ol class="steps">
-        <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></span><span class="step-n">1</span><h3>Escríbenos</h3><p>Por WhatsApp, con fotos de lo que necesitas.</p></li>
-        <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#t-cash"/></svg></span><span class="step-n">2</span><h3>Te damos el precio</h3><p>Te decimos si se puede y cuánto cuesta.</p></li>
-        <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#t-printer"/></svg></span><span class="step-n">3</span><h3>Fabricamos</h3><p>Diseño, impresión y prueba en tu vehículo o equipo.</p></li>
-      </ol>
-    </section>
-
-    <section class="closer" aria-labelledby="closer-title">
+    <section class="g-quote" aria-labelledby="quote-title" data-quote>
       <div class="hazard" aria-hidden="true"></div>
-      <div class="wrap closer-inner">
-        <div>
-          <h2 id="closer-title">Cotiza por WhatsApp</h2>
-          <p>Escríbenos con fotos de lo que necesitas y te damos el precio.</p>
+      <div class="wrap g-quote-inner">
+        <h2 class="g-big" id="quote-title">Cotiza en tres toques</h2>
+        <div class="g-quote-grid">
+          <fieldset class="g-q" data-q="que">
+            <legend>¿Qué necesitas?</legend>
+            <button type="button" aria-pressed="false">Un repuesto</button>
+            <button type="button" aria-pressed="false">Un accesorio o body kit</button>
+            <button type="button" aria-pressed="false">Una serie</button>
+            <button type="button" aria-pressed="false">Un escaneo 3D</button>
+          </fieldset>
+          <fieldset class="g-q" data-q="para">
+            <legend>¿Para qué es?</legend>
+            <button type="button" aria-pressed="false">Carro</button>
+            <button type="button" aria-pressed="false">Moto</button>
+            <button type="button" aria-pressed="false">Máquina o equipo</button>
+            <button type="button" aria-pressed="false">Otro</button>
+          </fieldset>
+          <fieldset class="g-q" data-q="cuantos">
+            <legend>¿Cuántas unidades?</legend>
+            <button type="button" aria-pressed="false">1</button>
+            <button type="button" aria-pressed="false">De 2 a 10</button>
+            <button type="button" aria-pressed="false">Más de 10</button>
+          </fieldset>
         </div>
-        <div class="closer-actions">
-          <a class="btn btn-dark btn-xl" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> 930 223 027</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-outline-dark btn-xl" href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg> @3d_garage.pe</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="g-quote-out">
+          <p class="g-quote-msg" data-quote-msg>Hola, quiero hacer una cotización.</p>
+          <a class="btn btn-dark btn-xl" href="https://wa.me/51930223027" target="_blank" rel="noopener" data-quote-btn><span><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Enviar por WhatsApp</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
