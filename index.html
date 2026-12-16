@@ -16,14 +16,14 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=20261215f">
-  <link rel="stylesheet" href="css/v2.css?v=v2g">
+  <link rel="stylesheet" href="css/v2.css?v=v2i">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="js/main.js?v=v2g" defer></script>
+  <script src="js/main.js?v=v2h" defer></script>
   <script src="js/vendor/gsap-3.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger-3.min.js" defer></script>
   <script src="js/vendor/lenis-1.min.js" defer></script>
   <script type="importmap">{ "imports": { "three": "./js/vendor/three-0.170.module.min.js" } }</script>
-  <script type="module" src="js/garage3d.js?v=v2g"></script>
+  <script type="module" src="js/garage3d.js?v=v2h"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -103,8 +103,8 @@
       </a>
       <nav class="nav" id="nav" aria-label="Menú" data-nav>
         <a href="trabajos.html">Trabajos</a>
-        <a href="como-trabajamos.html">Cómo trabajamos</a>
-        <a href="cotizar.html">Cotizar</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cotizar</a>
         <a href="https://unyco.pe/" target="_blank" rel="noopener">Un&amp;Co. ↗</a>
         <a class="btn btn-yellow nav-wa" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
       </nav>
@@ -212,6 +212,59 @@
       <img class="g-lines-preview" data-lines-preview alt="" aria-hidden="true">
     </section>
 
+    <section class="g-info" id="materiales" aria-label="Materiales y preguntas">
+      <div class="wrap g-info-grid">
+        <div>
+          <h2 class="g-label">Materiales</h2>
+          <p class="g-info-lead">Cada uso pide un material distinto. Te recomendamos el correcto.</p>
+  <ul class="materials">
+            <li>
+              <p class="mat-name">ASA</p>
+              <p class="mat-use">Exterior</p>
+              <ul class="mat-rates"><li><svg class="icon" aria-hidden="true"><use href="#t-sun"/></svg><span class="rate-label">Sol</span><span class="rate" role="img" aria-label="3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-flame"/></svg><span class="rate-label">Calor</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-barbell"/></svg><span class="rate-label">Resistencia</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li></ul>
+            </li>
+            <li>
+              <p class="mat-name">PETG-CF</p>
+              <p class="mat-use">Soportes y cajas</p>
+              <ul class="mat-rates"><li><svg class="icon" aria-hidden="true"><use href="#t-sun"/></svg><span class="rate-label">Sol</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-flame"/></svg><span class="rate-label">Calor</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-barbell"/></svg><span class="rate-label">Resistencia</span><span class="rate" role="img" aria-label="3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></li></ul>
+            </li>
+            <li>
+              <p class="mat-name">PA-CF</p>
+              <p class="mat-use">Cerca del motor</p>
+              <ul class="mat-rates"><li><svg class="icon" aria-hidden="true"><use href="#t-sun"/></svg><span class="rate-label">Sol</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-flame"/></svg><span class="rate-label">Calor</span><span class="rate" role="img" aria-label="3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-barbell"/></svg><span class="rate-label">Resistencia</span><span class="rate" role="img" aria-label="3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></li></ul>
+            </li>
+            <li>
+              <p class="mat-name">ABS</p>
+              <p class="mat-use">Interior y para pintar</p>
+              <ul class="mat-rates"><li><svg class="icon" aria-hidden="true"><use href="#t-sun"/></svg><span class="rate-label">Sol</span><span class="rate" role="img" aria-label="1 de 3"><i class="on"></i><i></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-flame"/></svg><span class="rate-label">Calor</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-barbell"/></svg><span class="rate-label">Resistencia</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li></ul>
+            </li>
+            <li>
+              <p class="mat-name">PETG</p>
+              <p class="mat-use">Uso general</p>
+              <ul class="mat-rates"><li><svg class="icon" aria-hidden="true"><use href="#t-sun"/></svg><span class="rate-label">Sol</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-flame"/></svg><span class="rate-label">Calor</span><span class="rate" role="img" aria-label="1 de 3"><i class="on"></i><i></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-barbell"/></svg><span class="rate-label">Resistencia</span><span class="rate" role="img" aria-label="2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li></ul>
+            </li>
+            <li>
+              <p class="mat-name">PLA</p>
+              <p class="mat-use">Pruebas</p>
+              <ul class="mat-rates"><li><svg class="icon" aria-hidden="true"><use href="#t-sun"/></svg><span class="rate-label">Sol</span><span class="rate" role="img" aria-label="1 de 3"><i class="on"></i><i></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-flame"/></svg><span class="rate-label">Calor</span><span class="rate" role="img" aria-label="1 de 3"><i class="on"></i><i></i><i></i></span></li><li><svg class="icon" aria-hidden="true"><use href="#t-barbell"/></svg><span class="rate-label">Resistencia</span><span class="rate" role="img" aria-label="1 de 3"><i class="on"></i><i></i><i></i></span></li></ul>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="g-label">Preguntas</h2>
+  <div class="faq">
+            <details><summary>¿Tengo que llevar mi vehículo o equipo?</summary><p>No siempre. Muchas veces basta con fotos y medidas.</p></details>
+            <details><summary>¿Trabajan con cualquier marca?</summary><p>Hemos trabajado con muchas. Escríbenos y te confirmamos.</p></details>
+            <details><summary>¿Y si no queda bien?</summary><p>Primero hacemos una prueba. Si algo no queda bien, se corrige.</p></details>
+            <details><summary>¿Hacen escaneo 3D?</summary><p>Sí. Escaneamos el original para tener sus medidas exactas antes de diseñar.</p></details>
+            <details><summary>¿Fabrican varias unidades?</summary><p>Sí. Una o varias iguales.</p></details>
+            <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño, el material y el diseño. Escríbenos y te damos el precio.</p></details>
+            <details><summary>¿Dónde están?</summary><p>En Santiago de Surco, Lima. Coordinamos por WhatsApp.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="g-quote" id="cotizar" aria-labelledby="quote-title" data-quote>
       <div class="hazard" aria-hidden="true"></div>
       <div class="wrap g-quote-inner">
@@ -266,8 +319,9 @@
           <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="trabajos.html">Trabajos</a></li>
-            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
-            <li><a href="cotizar.html">Cotizar</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#materiales">Materiales y preguntas</a></li>
+            <li><a href="#cotizar">Cotizar</a></li>
           </ul>
         </div>
       </div>

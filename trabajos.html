@@ -16,8 +16,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css?v=20261215f">
+  <link rel="stylesheet" href="css/v2.css?v=v2i">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="js/main.js?v=20261215f" defer></script>
+  <script src="js/main.js?v=v2h" defer></script>
+  <script src="js/vendor/gsap-3.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger-3.min.js" defer></script>
+  <script src="js/trabajos-v2.js?v=v2h" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -96,8 +100,8 @@
       </a>
       <nav class="nav" id="nav" aria-label="Menú" data-nav>
         <a href="trabajos.html" aria-current="page">Trabajos</a>
-        <a href="como-trabajamos.html">Cómo trabajamos</a>
-        <a href="cotizar.html">Cotizar</a>
+        <a href="index.html#proceso">Proceso</a>
+        <a href="index.html#cotizar">Cotizar</a>
         <a href="https://unyco.pe/" target="_blank" rel="noopener">Un&amp;Co. ↗</a>
         <a class="btn btn-yellow nav-wa" href="https://wa.me/51930223027" data-wa="Hola, quiero hacer una cotización." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
       </nav>
@@ -108,21 +112,22 @@
     </div>
   </header>
 
-  <main id="contenido">
-    <section class="page-hero wrap" aria-labelledby="page-title">
-      <h1 id="page-title">Trabajos</h1>
-      <p>Toca uno para ver fotos y videos.</p>
+  <main id="contenido" class="v2 v2-works">
+    <section class="g-page-hero wrap" aria-labelledby="page-title">
+      <p class="g-kicker"><span class="g-dot" aria-hidden="true"></span> Portafolio del taller</p>
+      <h1 id="page-title" class="g-big">Trabajos <sup>25</sup></h1>
+      <p class="g-page-lead">Carros, motos, maquinaria y equipos. Toca uno para ver fotos, videos y su ficha.</p>
     </section>
 
-    <section class="section-tight wrap" aria-label="Lista de trabajos">
-      <div class="filters" role="group" aria-label="Filtrar trabajos" data-filters>
+    <section class="wrap g-works-list" aria-label="Lista de trabajos">
+      <div class="filters g-filters" role="group" aria-label="Filtrar trabajos" data-filters>
         <button type="button" aria-pressed="true" data-filter="todos">Todos <span>25</span></button>
         <button type="button" aria-pressed="false" data-filter="carros"><svg class="icon" aria-hidden="true"><use href="#t-car"/></svg> Carros <span>11</span></button>
         <button type="button" aria-pressed="false" data-filter="motos"><svg class="icon" aria-hidden="true"><use href="#t-motorbike"/></svg> Motos <span>5</span></button>
         <button type="button" aria-pressed="false" data-filter="otros"><svg class="icon" aria-hidden="true"><use href="#t-bike"/></svg> Bicis y scooters <span>2</span></button>
         <button type="button" aria-pressed="false" data-filter="equipos"><svg class="icon" aria-hidden="true"><use href="#t-tool"/></svg> Maquinaria y equipos <span>7</span></button>
       </div>
-      <ul class="works" data-works>
+      <ul class="works g-grid" data-works>
         <li class="work" id="trabajo-evo" data-cat="carros">
           <button class="work-btn" type="button" aria-haspopup="dialog" data-media="evo-01|evo-06|v:v-evo-tablero|evo-02|evo-03|evo-04|evo-05" data-alts="Consola con relojes y botonera instalada en el Evo|Pantalla del tablero en su marco|Video de la pantalla encendida en el tablero|Consola instalada, vista de frente|Consola antes de instalarla|Consola vista de lado|Marco de la pantalla en el tablero" data-spec="Vehículo=Mitsubishi Lancer Evolution|Trabajo=Consola y marco de pantalla">
             <span class="work-media"><img src="assets/media/evo-01-800.webp" srcset="assets/media/evo-01-800.webp 800w, assets/media/evo-01.webp 1600w" sizes="(max-width: 640px) 50vw, 33vw" alt="Consola con relojes y botonera instalada en el Evo" loading="lazy" decoding="async"><span class="work-badges"><span class="badge">Video</span></span><span class="work-count"><svg class="icon" aria-hidden="true"><use href="#t-camera"/></svg> 7</span></span>
@@ -330,12 +335,12 @@
       <div class="hazard" aria-hidden="true"></div>
       <div class="wrap closer-inner">
         <div>
-          <h2 id="closer-title">Cotiza por WhatsApp</h2>
-          <p>Escríbenos con fotos de lo que necesitas y te damos el precio.</p>
+          <h2 id="closer-title">¿Necesitas algo parecido?</h2>
+          <p>Cotiza en tres toques o escríbenos con fotos de lo que necesitas.</p>
         </div>
         <div class="closer-actions">
           <a class="btn btn-dark btn-xl" href="https://wa.me/51930223027" data-wa="Hola, vi sus trabajos en la web y quiero hacer una cotización." target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> 930 223 027</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-outline-dark btn-xl" href="https://www.instagram.com/3d_garage.pe/" target="_blank" rel="noopener"><span><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg> @3d_garage.pe</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline-dark btn-xl" href="index.html#cotizar"><span>Cotizar en tres toques</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -361,8 +366,9 @@
           <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="trabajos.html">Trabajos</a></li>
-            <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
-            <li><a href="cotizar.html">Cotizar</a></li>
+            <li><a href="index.html#proceso">Proceso</a></li>
+            <li><a href="index.html#materiales">Materiales y preguntas</a></li>
+            <li><a href="index.html#cotizar">Cotizar</a></li>
           </ul>
         </div>
       </div>
