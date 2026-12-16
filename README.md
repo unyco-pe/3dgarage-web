@@ -22,6 +22,13 @@ Luego abre `http://localhost:8043/`.
 - `assets/brand/`: logos y favicon.
 - Íconos: Tabler Icons (MIT) y logos de marcas de Simple Icons (CC0), metidos como `<symbol>` en el sprite de cada página (`t-*` y `b-*`).
 - `CNAME`: dominio para GitHub Pages.
+- `assets/3d/lightbody-85.glb`: camioneta 3D de la sección "Qué hacemos en un vehículo" del inicio. Modelo "Lightbody Lifted '85" de Daniel Zhabotinsky (Sketchfab, CC BY 4.0: el crédito debe quedar visible bajo el visor). Optimizado con `gltf-transform optimize --texture-compress webp --texture-size 1024 --compress quantize` (de 12,7 MB a 2,3 MB). Licencia original en `lightbody-85-licencia.txt`.
+- `js/vendor/model-viewer-4.4.0.min.js`: visor 3D de Google (BSD-3). Se carga solo cuando la sección 3D se acerca a la pantalla.
+- `css/site.css?v=...` y `js/main.js?v=...`: al cambiar esos archivos, sube la fecha del `?v=` en las 4 páginas para que nadie vea la versión vieja guardada en su navegador.
+
+## Puntos de la vista 3D
+
+Cada punto tiene dos partes en `index.html`: el botón dentro de `<model-viewer>` (`data-position` en metros, en coordenadas del modelo: el frente es +X, el techo +Y y el lado del conductor +Z) y su `<li data-spot-item>` con la cámara (`data-orbit` y `data-target`), la foto, el texto y el enlace al trabajo. El número de `data-spot` y `data-spot-item` debe coincidir.
 
 ## Agregar un trabajo al portafolio
 

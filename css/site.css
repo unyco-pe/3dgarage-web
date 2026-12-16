@@ -157,6 +157,8 @@ h1, h2, h3 {
 .page-hero { padding-top: calc(var(--header-h) + clamp(36px, 6vw, 80px)); padding-bottom: clamp(32px, 4vw, 52px); }
 .page-hero h1 { font-size: clamp(2.6rem, 7vw, 6.4rem); }
 .page-hero p { max-width: 32em; margin-top: 18px; font-size: clamp(1.1rem, 1.4vw, 1.3rem); color: var(--fg-2); }
+.page-hero .page-note { margin-top: 10px; font-size: 0.95rem; }
+.page-hero .page-note a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Lo que hacemos */
 .services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -389,3 +391,35 @@ h1, h2, h3 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Vista 3D del inicio: camioneta con puntos que llevan a trabajos reales */
+.car3d { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.car3d-stage { position: relative; aspect-ratio: 16 / 11; border-radius: var(--r); overflow: hidden; background: radial-gradient(120% 90% at 50% 62%, #2b2b27 0%, var(--bg-2) 62%, var(--bg) 100%); border: 1px solid var(--line); }
+.car3d-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, var(--ink) 10px 20px); opacity: 0.9; pointer-events: none; }
+.car3d-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.car3d-hint { position: absolute; left: 14px; top: 12px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); pointer-events: none; transition: opacity 0.4s; }
+.car3d.is-touched .car3d-hint { opacity: 0; }
+.car3d-dot { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--f-mono); font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 0 0 rgba(221, 208, 106, 0.55); animation: car3d-pulse 2.4s infinite; transition: transform 0.2s var(--ease), background-color 0.2s, opacity 0.3s; }
+.car3d-dot:hover { transform: scale(1.12); }
+.car3d-dot.is-on { background: var(--fg); animation: none; transform: scale(1.18); }
+@keyframes car3d-pulse { 0% { box-shadow: 0 0 0 0 rgba(221, 208, 106, 0.55); } 70% { box-shadow: 0 0 0 12px rgba(221, 208, 106, 0); } 100% { box-shadow: 0 0 0 0 rgba(221, 208, 106, 0); } }
+.car3d-list { display: grid; gap: 8px; }
+.car3d-item { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); transition: border-color 0.2s; }
+.car3d-item.is-on { border-color: var(--yellow); }
+.car3d-item-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border: 0; background: none; color: var(--fg); font-family: var(--f-display); font-weight: 800; font-stretch: 115%; font-size: 1.15rem; text-align: left; cursor: pointer; }
+.car3d-n { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-3); color: var(--yellow); font-family: var(--f-mono); font-size: 0.85rem; font-weight: 700; font-stretch: 100%; transition: background-color 0.2s, color 0.2s; }
+.car3d-item.is-on .car3d-n { background: var(--yellow); color: var(--ink); }
+.car3d-detail { display: none; padding: 0 16px 16px; }
+.car3d-item.is-on .car3d-detail { display: grid; gap: 12px; }
+.car3d-detail img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); background: var(--bg-3); }
+.car3d-detail p { color: var(--fg-2); }
+.car3d-link { display: inline-flex; align-items: center; gap: 8px; color: var(--yellow); font-weight: 700; text-decoration: none; }
+.car3d-link:hover .arrow { transform: translateX(3px); }
+.car3d-credit { margin-top: 16px; font-size: 0.8rem; color: var(--fg-2); }
+.car3d-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .car3d { grid-template-columns: 1fr; }
+  .car3d-stage { aspect-ratio: 4 / 3.4; }
+  .car3d-detail img { max-height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { .car3d-dot { animation: none; } }

@@ -179,6 +179,62 @@
     if (card) open(card.querySelector(".work-btn"));
   }
 
+  // Vista 3D del inicio: carga model-viewer solo cuando la sección se acerca a la pantalla
+  const car3d = document.querySelector("[data-car3d]");
+  if (car3d) {
+    const box = car3d.querySelector(".car3d");
+    const mv = car3d.querySelector("[data-car3d-model]");
+    const items = [...car3d.querySelectorAll("[data-spot-item]")];
+    const dots = [...car3d.querySelectorAll("[data-spot]")];
+    // En pantallas angostas la cámara se aleja un poco para que entre la camioneta completa
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const fit = (orbit) => !narrow.matches ? orbit : orbit.replace(/([\d.]+)(m|%)$/, (_, r, u) => `${(parseFloat(r) * (u === "%" ? 1.3 : 1.25)).toFixed(2)}${u}`);
+    const home = { orbit: mv.getAttribute("camera-orbit"), target: mv.getAttribute("camera-target") };
+    mv.cameraOrbit = fit(home.orbit);
+    if (reduceMotion) mv.removeAttribute("auto-rotate");
+    let current = -1;
+
+    const activate = (i) => {
+      current = current === i ? -1 : i;
+      items.forEach((it, n) => {
+        it.classList.toggle("is-on", n === current);
+        it.querySelector(".car3d-item-btn").setAttribute("aria-expanded", String(n === current));
+      });
+      dots.forEach((d, n) => d.classList.toggle("is-on", n === current));
+      box.classList.add("is-touched");
+      if (current < 0) {
+        mv.cameraOrbit = fit(home.orbit); mv.cameraTarget = home.target;
+        if (!reduceMotion) mv.autoRotate = true;
+        return;
+      }
+      mv.autoRotate = false;
+      mv.cameraOrbit = fit(items[current].dataset.orbit);
+      mv.cameraTarget = items[current].dataset.target;
+    };
+
+    items.forEach((it, n) => it.querySelector(".car3d-item-btn").addEventListener("click", () => activate(n)));
+    dots.forEach((d) => d.addEventListener("click", () => {
+      const n = Number(d.dataset.spot);
+      if (current !== n) activate(n);
+      if (narrow.matches) items[n].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    }));
+    mv.addEventListener("camera-change", (e) => {
+      if (e.detail.source === "user-interaction") { box.classList.add("is-touched"); mv.autoRotate = false; }
+    });
+
+    const load = () => {
+      const s = document.createElement("script");
+      s.type = "module";
+      s.src = "js/vendor/model-viewer-4.4.0.min.js";
+      document.head.append(s);
+      mv.setAttribute("src", mv.dataset.src);
+    };
+    const carIo = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { carIo.disconnect(); load(); }
+    }, { rootMargin: "400px 0px" });
+    carIo.observe(car3d);
+  }
+
   // WhatsApp flotante en celular: aparece al bajar y se esconde en el cierre y el pie
   const waFloat = document.querySelector("[data-wa-float]");
   const watch = [document.querySelector(".hero, .page-hero"), document.querySelector(".closer"), document.querySelector("[data-footer]")].filter(Boolean);
